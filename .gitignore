@@ -13,3 +13,10 @@ venv/
 
 # Налаштування локальних IDE
 .idea/
+
+# Java
+*.class
+*.jar
+out/
+target/
+build/

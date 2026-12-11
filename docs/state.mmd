@@ -4,6 +4,7 @@ stateDiagram-v2
 Inactive --> Active : purchaseMembership [оплату підтверджено]
 Active --> Active : bookSession [є вільне місце] / створити Visit
 Active --> Active : bookSession [місць немає] / відхилити бронювання
+Active --> Active : bookSession [заняття вже заброновано] / відхилити дубль
 Active --> Frozen : freeze [період коректний]
 Frozen --> Active : reactivate [період завершився або поновлення]
 Active --> Expired : строк дії завершився

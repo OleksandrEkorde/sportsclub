@@ -14,6 +14,7 @@ rectangle "Інформаційна система спортивного клу
   usecase "Переглянути розклад занять" as UC_ViewSchedule
   usecase "Купити абонемент" as UC_Purchase
   usecase "Забронювати заняття" as UC_Book
+  usecase "Відхилити повторне бронювання" as UC_Duplicate
   usecase "Заморозити абонемент" as UC_Freeze
   usecase "Сформувати розклад" as UC_Schedule
   usecase "Переглянути заповненість залу" as UC_Occupancy
@@ -22,6 +23,7 @@ rectangle "Інформаційна система спортивного клу
 ClubParticipant --> UC_ViewSchedule
 ClubMember --> UC_Purchase
 ClubMember --> UC_Book
+ClubMember --> UC_Duplicate
 ClubMember --> UC_Freeze
 Instructor --> UC_Schedule
 Administrator --> UC_Occupancy

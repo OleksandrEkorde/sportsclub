@@ -10,23 +10,34 @@ class ClubParticipant {
 }
 
 class ClubMember {
+  -Set<Membership> memberships
+  -Set<Visit> visits
+  -Set<String> bookedSessionIds
   +ClubMember(name, participantId)
   +getRole() String
   +purchaseMembership(membership: Membership) void
   +freezeMembership(membership: Membership) void
   +bookSession(session: TrainingSession) boolean
+  +viewSchedule() Schedule : value
+  +updateSchedule(session: TrainingSession) void
 }
 
 class Instructor {
+  -TrainingSession lastSession
   +Instructor(name, participantId)
   +getRole() String
   +createSession(session: TrainingSession) void
+  +viewSchedule() Schedule : value
+  +updateSchedule(session: TrainingSession) void
 }
 
 class Administrator {
+  -TrainingSession viewedSession
   +Administrator(name, participantId)
   +getRole() String
   +viewHallOccupancy(hall: Hall) OccupancyReport
+  +viewSchedule() Schedule : value
+  +updateSchedule(session: TrainingSession) void
 }
 
 class IClassSchedule {
@@ -45,6 +56,10 @@ class Membership {
   +freeze(startDate: Date, endDate: Date) void
   +freeze(days: int) void
   +reactivate() void
+  +cancel() void
+  +expire() void
+  +activate() boolean
+  +getState() String
   +final validate() boolean
 }
 
@@ -67,6 +82,7 @@ class TrainingSession {
   +Date endTime
   +int capacity
   +Hall hall
+  -int reservedSeats
   +reserveSeatIfAvailable() boolean
   +getAvailableSeats() int
   +validate() boolean
@@ -77,8 +93,13 @@ class Hall {
   +String hallId
   +String name
   +int maxCapacity
+  -int occupancy
+  -List<TrainingSession> sessions
   +getOccupancy() int
   +getAvailableSeats() int
+  +registerOccupancy(seats: int) void
+  +addSession(session: TrainingSession) void
+  +getSessions() List
   +isWithinOpeningHours(startTime: Date, endTime: Date) boolean
 }
 

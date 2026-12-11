@@ -30,6 +30,8 @@ rect rgb(235, 245, 255)
   else Місць немає або його вже зарезервував інший запит
     TrainingSession-->>ClubMember: reservation = false
     ClubMember-->>ClubMember: повідомити про відсутність місць
+  else Член клубу вже забронював це заняття
+    ClubMember-->>ClubMember: відхилити повторне бронювання без зміни місць
   end
 end
 
