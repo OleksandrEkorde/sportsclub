@@ -50,7 +50,9 @@ class IClassSchedule {
 
 class Membership {
   +Membership(membershipId, startDate, endDate, accessControlSystem)
+  +@Inject Membership(visitPersistenceService: VisitPersistenceService)
   -String membershipId
+  -final VisitPersistenceService visitPersistenceService
   -LocalDate startDate
   -LocalDate endDate
   -String state
@@ -85,6 +87,16 @@ class SqliteVisitPersistenceService {
 class PersistenceModule {
   <<Guice AbstractModule>>
   +configure() void
+}
+
+class SportsClubDemo {
+  +main(args: String[]) void
+  +createMembership(injector: Injector, membershipId: String, startDate: LocalDate, endDate: LocalDate, accessControl: AccessControlSystem) Membership
+}
+
+class Injector {
+  <<external>>
+  +getInstance(type: Class) T
 }
 
 class Visit {
@@ -151,6 +163,8 @@ VisitPersistenceService <|.. SqliteVisitPersistenceService
 PersistenceModule --> VisitPersistenceService : прив'язує
 PersistenceModule --> SqliteVisitPersistenceService : реалізує
 Membership --> VisitPersistenceService : Constructor Injection
+SportsClubDemo --> Injector : створює контейнер і отримує Membership
+Injector --> Membership : створює
 
 note for Membership "validate() — фінальний метод; freeze() перевантажено"
 note for ClubParticipant "getRole() — абстрактний метод, перевизначений у ClubMember, Instructor, Administrator"
