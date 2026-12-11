@@ -155,6 +155,6 @@
 
 ## Phase 7: Convergence
 
-- [ ] T039 Додати перевірку активного абонемента члена перед бронюванням у `src/club/ClubMember.java` per US1/AC2, FR-016 (partial)
-- [ ] T040 Додати перевірку завершення строку та автоматичний перехід абонемента у стан `Expired` у `src/club/Membership.java` per Edge Case «прострочений абонемент» (partial)
-- [ ] T041 Синхронізувати фактичні getters, поля й зв’язки у `docs/class.mmd` та CRC-картки в `docs/crc.xlsx` per FR-010, FR-011 (partial)
+- [X] T039 Додати перевірку активного абонемента члена перед бронюванням у `src/club/ClubMember.java` per US1/AC2, FR-016 (partial)
+- [X] T040 Додати перевірку завершення строку та автоматичний перехід абонемента у стан `Expired` у `src/club/Membership.java` per Edge Case «прострочений абонемент» (partial)
+- [X] T041 Синхронізувати фактичні getters, поля й зв’язки у `docs/class.mmd` та CRC-картки в `docs/crc.xlsx` per FR-010, FR-011 (partial)

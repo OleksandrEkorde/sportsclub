@@ -43,6 +43,17 @@ public class ClubMember extends ClubParticipant implements IClassSchedule {
             System.out.println("Бронювання відхилено: заняття не задано.");
             return false;
         }
+        boolean hasActiveMembership = false;
+        for (Membership membership : memberships) {
+            if (membership.isActive()) {
+                hasActiveMembership = true;
+                break;
+            }
+        }
+        if (!hasActiveMembership) {
+            System.out.println("Бронювання відхилено: активний абонемент відсутній.");
+            return false;
+        }
         if (bookedSessionIds.contains(session.getSessionId())) {
             System.out.println("Бронювання відхилено: це заняття вже заброновано.");
             return false;

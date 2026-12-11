@@ -6,6 +6,8 @@ class ClubParticipant {
   +ClubParticipant(participantId, name)
   +String participantId
   +String name
+  +getParticipantId() String
+  +getName() String
   +getRole()* String
 }
 
@@ -48,18 +50,23 @@ class IClassSchedule {
 
 class Membership {
   +Membership(membershipId, startDate, endDate, accessControlSystem)
-  +String membershipId
-  +Date startDate
-  +Date endDate
-  +String state
+  -String membershipId
+  -LocalDate startDate
+  -LocalDate endDate
+  -String state
   -AccessControlSystem accessControlSystem
-  +freeze(startDate: Date, endDate: Date) void
+  +freeze(startDate: LocalDate, endDate: LocalDate) void
   +freeze(days: int) void
   +reactivate() void
   +cancel() void
   +expire() void
   +activate() boolean
+  +isActive() boolean
+  +getMembershipId() String
   +getState() String
+  +getStartDate() LocalDate
+  +getEndDate() LocalDate
+  +getAccessControlSystem() AccessControlSystem
   +final validate() boolean
 }
 

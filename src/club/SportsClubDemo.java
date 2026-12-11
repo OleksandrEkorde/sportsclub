@@ -35,6 +35,10 @@ public class SportsClubDemo {
                 "T-002", start.plusHours(2), end.plusHours(2), 1, hall);
         instructor.createSession(fullSession);
         ClubMember anotherMember = new ClubMember("Андрій Іваненко", "M-002");
+        Membership anotherMembership = new Membership(
+                "MS-002", LocalDate.now(), LocalDate.now().plusMonths(3),
+                accessControl);
+        anotherMember.purchaseMembership(anotherMembership);
         anotherMember.bookSession(fullSession);
         member.bookSession(fullSession);
 
@@ -50,6 +54,15 @@ public class SportsClubDemo {
         membership.reactivate();
         System.out.println("Стан абонемента після поновлення: "
                 + membership.getState());
+
+        Membership expiredMembership = new Membership(
+                "MS-003", LocalDate.now().minusMonths(2),
+                LocalDate.now().minusMonths(1), accessControl);
+        ClubMember expiredMember = new ClubMember("Світлана Бойко", "M-003");
+        expiredMember.purchaseMembership(expiredMembership);
+        expiredMember.bookSession(session);
+        System.out.println("Стан простроченого абонемента: "
+                + expiredMembership.getState());
 
         System.out.println("Демонстрація завершена.");
     }

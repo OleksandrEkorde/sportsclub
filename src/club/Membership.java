@@ -19,6 +19,7 @@ public class Membership {
     }
 
     public final boolean validate() {
+        refreshExpiredState(LocalDate.now());
         return membershipId != null && !membershipId.isEmpty()
                 && startDate != null && endDate != null
                 && !endDate.isBefore(startDate)
@@ -27,14 +28,32 @@ public class Membership {
     }
 
     public boolean activate() {
+        refreshExpiredState(LocalDate.now());
         if (startDate != null && endDate != null && !endDate.isBefore(startDate)) {
+            if (endDate.isBefore(LocalDate.now())) {
+                state = "Expired";
+                return false;
+            }
             state = "Active";
             return true;
         }
         return false;
     }
 
+    public boolean isActive() {
+        refreshExpiredState(LocalDate.now());
+        return "Active".equals(state);
+    }
+
+    private void refreshExpiredState(LocalDate today) {
+        if (endDate != null && endDate.isBefore(today)
+                && ("Active".equals(state) || "Frozen".equals(state))) {
+            state = "Expired";
+        }
+    }
+
     public void freeze(LocalDate newStartDate, LocalDate newEndDate) {
+        refreshExpiredState(LocalDate.now());
         if (!state.equals("Active")) {
             System.out.println("Заморожування відхилено: абонемент не є активним.");
             return;
@@ -58,6 +77,7 @@ public class Membership {
     }
 
     public void reactivate() {
+        refreshExpiredState(LocalDate.now());
         if (state.equals("Frozen")) {
             state = "Active";
             return;
@@ -74,6 +94,7 @@ public class Membership {
     }
 
     public String getState() {
+        refreshExpiredState(LocalDate.now());
         return state;
     }
 
@@ -85,8 +106,11 @@ public class Membership {
         return endDate;
     }
 
-
     public AccessControlSystem getAccessControlSystem() {
         return accessControlSystem;
+    }
+
+    public String getMembershipId() {
+        return membershipId;
     }
 }
