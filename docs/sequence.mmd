@@ -10,8 +10,25 @@ participant Instructor
 participant Hall
 participant Administrator
 participant IClassSchedule
+participant SportsClubDemo
+participant Guice
+participant PersistenceModule
+participant VisitPersistenceService
+participant SqliteVisitPersistenceService
+participant VisitHtmlReportGenerator
 
 Note over ClubParticipant,IClassSchedule: Лінії позначають усі типи з класної діаграми, абстрактний клас та інтерфейс не є екземплярами.
+
+rect rgb(245, 235, 255)
+  Note over Guice,VisitHtmlReportGenerator: Створення контейнера та збереження Visit
+  SportsClubDemo->>Guice: createInjector(PersistenceModule)
+  Guice->>PersistenceModule: configure()
+  PersistenceModule->>VisitPersistenceService: bind до SqliteVisitPersistenceService
+  SportsClubDemo->>Guice: getInstance(Membership)
+  Guice->>VisitPersistenceService: отримати реалізацію залежності
+  Guice->>Membership: constructor(VisitPersistenceService) з @Inject
+  Membership-->>SportsClubDemo: membership із впровадженим сервісом
+end
 
 rect rgb(235, 245, 255)
   Note over ClubMember,Visit: Купівля абонемента та бронювання заняття
@@ -34,6 +51,20 @@ rect rgb(235, 245, 255)
   else Член клубу вже забронював це заняття
     ClubMember-->>ClubMember: відхилити повторне бронювання без зміни місць
   end
+end
+
+rect rgb(235, 255, 250)
+  Note over Membership,VisitHtmlReportGenerator: Збереження та читання даних
+  ClubMember->>Membership: saveVisit(visit)
+  Membership->>VisitPersistenceService: save(visit)
+  VisitPersistenceService->>SqliteVisitPersistenceService: save(visit)
+  SqliteVisitPersistenceService->>SqliteVisitPersistenceService: INSERT visitId, visitDate у target/sportsclub.db
+  SportsClubDemo->>VisitPersistenceService: findAll()
+  VisitPersistenceService->>SqliteVisitPersistenceService: findAll()
+  SqliteVisitPersistenceService-->>VisitPersistenceService: рядки Visit
+  VisitPersistenceService-->>SportsClubDemo: List<Visit>
+  SportsClubDemo->>VisitHtmlReportGenerator: generate(visits)
+  VisitHtmlReportGenerator-->>SportsClubDemo: target/visits.html
 end
 
 rect rgb(240, 255, 240)

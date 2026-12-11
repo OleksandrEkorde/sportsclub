@@ -1,5 +1,10 @@
 package club;
 
+import club.persistence.PersistenceModule;
+import club.persistence.VisitHtmlReportGenerator;
+import club.persistence.VisitPersistenceService;
+import com.google.inject.Guice;
+import com.google.inject.Injector;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -7,9 +12,10 @@ public class SportsClubDemo {
     public static void main(String[] args) {
         System.out.println("=== Імітаційний прототип спортивного клубу ===");
 
+        Injector injector = Guice.createInjector(new PersistenceModule());
         AccessControlSystem accessControl = new AccessControlSystem();
         ClubMember member = new ClubMember("Олена Петренко", "M-001");
-        Membership membership = new Membership(
+        Membership membership = createMembership(injector,
                 "MS-001", LocalDate.now(), LocalDate.now().plusMonths(3),
                 accessControl);
 
@@ -35,7 +41,7 @@ public class SportsClubDemo {
                 "T-002", start.plusHours(2), end.plusHours(2), 1, hall);
         instructor.createSession(fullSession);
         ClubMember anotherMember = new ClubMember("Андрій Іваненко", "M-002");
-        Membership anotherMembership = new Membership(
+        Membership anotherMembership = createMembership(injector,
                 "MS-002", LocalDate.now(), LocalDate.now().plusMonths(3),
                 accessControl);
         anotherMember.purchaseMembership(anotherMembership);
@@ -56,7 +62,7 @@ public class SportsClubDemo {
                 + (membership.getState().equals("Active")
                         ? "Активний" : "Заморожений"));
 
-        Membership completedFreeze = new Membership(
+        Membership completedFreeze = createMembership(injector,
                 "MS-004", LocalDate.now(), LocalDate.now().plusMonths(3),
                 accessControl);
         ClubMember freezeMember = new ClubMember("Олег Кравченко", "M-004");
@@ -67,7 +73,7 @@ public class SportsClubDemo {
         System.out.println("Стан після завершеного періоду заморожування: "
                 + "Активний");
 
-        Membership expiredMembership = new Membership(
+        Membership expiredMembership = createMembership(injector,
                 "MS-003", LocalDate.now().minusMonths(2),
                 LocalDate.now().minusMonths(1), accessControl);
         ClubMember expiredMember = new ClubMember("Світлана Бойко", "M-003");
@@ -76,6 +82,23 @@ public class SportsClubDemo {
         System.out.println("Стан простроченого абонемента: "
                 + "Прострочений");
 
+        try {
+            VisitPersistenceService persistenceService =
+                    injector.getInstance(VisitPersistenceService.class);
+            new VisitHtmlReportGenerator().generate(persistenceService.findAll());
+        } catch (Exception exception) {
+            System.out.println("Помилка формування SQLite або HTML-виводу: "
+                    + exception.getMessage());
+        }
+
         System.out.println("Демонстрація завершена.");
+    }
+
+    private static Membership createMembership(Injector injector, String membershipId,
+                                                LocalDate startDate, LocalDate endDate,
+                                                AccessControlSystem accessControl) {
+        Membership membership = injector.getInstance(Membership.class);
+        membership.initialize(membershipId, startDate, endDate, accessControl);
+        return membership;
     }
 }

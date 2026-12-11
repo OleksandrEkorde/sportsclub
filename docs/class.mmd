@@ -71,6 +71,22 @@ class Membership {
   +final validate() boolean
 }
 
+class VisitPersistenceService {
+  <<interface>>
+  +save(visit: Visit) void
+  +findAll() List~Visit~
+}
+
+class SqliteVisitPersistenceService {
+  +save(visit: Visit) void
+  +findAll() List~Visit~
+}
+
+class PersistenceModule {
+  <<Guice AbstractModule>>
+  +configure() void
+}
+
 class Visit {
   +String visitId
   -LocalDate visitDate
@@ -131,6 +147,10 @@ Membership ..> AccessControlSystem : перевіряє право доступ�
 AccessControlSystem --> ClubMember : перевіряє
 AccessControlSystem --> Membership : перевіряє
 AccessControlSystem --> Visit : надає доступ
+VisitPersistenceService <|.. SqliteVisitPersistenceService
+PersistenceModule --> VisitPersistenceService : прив'язує
+PersistenceModule --> SqliteVisitPersistenceService : реалізує
+Membership --> VisitPersistenceService : Constructor Injection
 
 note for Membership "validate() — фінальний метод; freeze() перевантажено"
 note for ClubParticipant "getRole() — абстрактний метод, перевизначений у ClubMember, Instructor, Administrator"

@@ -1,22 +1,59 @@
 package club;
 
+import club.persistence.VisitPersistenceService;
+import jakarta.inject.Inject;
 import java.time.LocalDate;
 
 public class Membership {
-    private final String membershipId;
+    private String membershipId;
     private LocalDate startDate;
     private LocalDate endDate;
     private String state;
     private LocalDate frozenUntil;
-    private final AccessControlSystem accessControlSystem;
+    private AccessControlSystem accessControlSystem;
+    private final VisitPersistenceService visitPersistenceService;
+
+    @Inject
+    public Membership(VisitPersistenceService visitPersistenceService) {
+        this.visitPersistenceService = visitPersistenceService;
+        this.membershipId = "";
+        this.startDate = LocalDate.now();
+        this.endDate = LocalDate.now();
+        this.state = "Inactive";
+        this.accessControlSystem = new AccessControlSystem();
+    }
 
     public Membership(String membershipId, LocalDate startDate, LocalDate endDate,
                       AccessControlSystem accessControlSystem) {
+        this(membershipId, startDate, endDate, accessControlSystem, null);
+    }
+
+    public Membership(String membershipId, LocalDate startDate, LocalDate endDate,
+                      AccessControlSystem accessControlSystem,
+                      VisitPersistenceService visitPersistenceService) {
         this.membershipId = membershipId;
         this.startDate = startDate;
         this.endDate = endDate;
         this.state = "Inactive";
         this.accessControlSystem = accessControlSystem;
+        this.visitPersistenceService = visitPersistenceService;
+    }
+
+    public void initialize(String membershipId, LocalDate startDate, LocalDate endDate,
+                           AccessControlSystem accessControlSystem) {
+        this.membershipId = membershipId;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.state = "Inactive";
+        this.frozenUntil = null;
+        this.accessControlSystem = accessControlSystem;
+    }
+
+    public void saveVisit(Visit visit) {
+        if (visitPersistenceService == null) {
+            return;
+        }
+        visitPersistenceService.save(visit);
     }
 
     public final boolean validate() {

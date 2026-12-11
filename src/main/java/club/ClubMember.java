@@ -72,6 +72,11 @@ public class ClubMember extends ClubParticipant implements IClassSchedule {
         Visit visit = new Visit("visit-" + session.getSessionId(),
                 LocalDate.now(), session, this);
         visits.add(visit);
+        for (Membership membership : memberships) {
+            if (membership.isActive()) {
+                membership.saveVisit(visit);
+            }
+        }
         System.out.println("Бронювання успішне: " + session.getSessionId()
                 + ". Вільних місць: " + session.getAvailableSeats() + ".");
         return true;
