@@ -143,6 +143,7 @@
 2. Complete Phase 2: Foundational.
 3. Complete Phase 3: User Story 1.
 4. Compile and run the demo.
+
 5. Stop and validate membership purchase and booking independently.
 
 ### Incremental Delivery
@@ -151,3 +152,9 @@
 2. Add P2 schedule and occupancy.
 3. Add P3 freeze and reactivate.
 4. Complete documentation, CRC, UML consistency, README and final console validation.
+
+## Phase 7: Convergence
+
+- [ ] T039 Додати перевірку активного абонемента члена перед бронюванням у `src/club/ClubMember.java` per US1/AC2, FR-016 (partial)
+- [ ] T040 Додати перевірку завершення строку та автоматичний перехід абонемента у стан `Expired` у `src/club/Membership.java` per Edge Case «прострочений абонемент» (partial)
+- [ ] T041 Синхронізувати фактичні getters, поля й зв’язки у `docs/class.mmd` та CRC-картки в `docs/crc.xlsx` per FR-010, FR-011 (partial)
