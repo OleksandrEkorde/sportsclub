@@ -23,8 +23,14 @@ public class ClubMember extends ClubParticipant implements IClassSchedule {
             return;
         }
         if (membership.activate()) {
+            AccessControlSystem accessControlSystem = membership.getAccessControlSystem();
+            if (accessControlSystem == null || !accessControlSystem.checkAccess(this, membership)) {
+                membership.cancel();
+                System.out.println("Придбання відхилено: перевірка доступу не пройдено.");
+                return;
+            }
             memberships.add(membership);
-            System.out.println("Абонемент придбано. Стан: Active.");
+            System.out.println("Абонемент придбано. Стан: Активний.");
             return;
         }
         System.out.println("Придбання абонемента відхилено.");

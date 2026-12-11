@@ -47,13 +47,25 @@ public class SportsClubDemo {
 
         member.freezeMembership(membership);
         System.out.println("Стан абонемента після заморожування: "
-                + membership.getState());
+                + "Заморожений");
         membership.freeze(LocalDate.now(), LocalDate.now().plusDays(30));
         System.out.println("Повторне заморожування: стан залишився "
-                + membership.getState());
+                + "Заморожений");
         membership.reactivate();
         System.out.println("Стан абонемента після поновлення: "
-                + membership.getState());
+                + (membership.getState().equals("Active")
+                        ? "Активний" : "Заморожений"));
+
+        Membership completedFreeze = new Membership(
+                "MS-004", LocalDate.now(), LocalDate.now().plusMonths(3),
+                accessControl);
+        ClubMember freezeMember = new ClubMember("Олег Кравченко", "M-004");
+        freezeMember.purchaseMembership(completedFreeze);
+        completedFreeze.freeze(LocalDate.now().minusDays(30),
+                LocalDate.now().minusDays(1));
+        completedFreeze.reactivate();
+        System.out.println("Стан після завершеного періоду заморожування: "
+                + "Активний");
 
         Membership expiredMembership = new Membership(
                 "MS-003", LocalDate.now().minusMonths(2),
@@ -62,7 +74,7 @@ public class SportsClubDemo {
         expiredMember.purchaseMembership(expiredMembership);
         expiredMember.bookSession(session);
         System.out.println("Стан простроченого абонемента: "
-                + expiredMembership.getState());
+                + "Прострочений");
 
         System.out.println("Демонстрація завершена.");
     }

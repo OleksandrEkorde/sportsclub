@@ -16,10 +16,11 @@ Note over ClubParticipant,IClassSchedule: Лінії позначають усі
 rect rgb(235, 245, 255)
   Note over ClubMember,Visit: Купівля абонемента та бронювання заняття
   ClubMember->>ClubMember: purchaseMembership(membership)
-  ClubMember->>Membership: validate()
-  Membership->>AccessControlSystem: checkAccess(member, membership)
-  AccessControlSystem-->>Membership: доступ підтверджено
+  ClubMember->>Membership: activate()
   Membership-->>ClubMember: state = Active
+  ClubMember->>AccessControlSystem: checkAccess(member, membership)
+  AccessControlSystem->>Membership: validate()
+  AccessControlSystem-->>ClubMember: доступ підтверджено
   ClubMember->>ClubMember: bookSession(session)
   ClubMember->>TrainingSession: reserveSeatIfAvailable()
   Note over ClubMember,TrainingSession: Перевірка місткості й резервування атомарні; конкурентні запити не можуть зарезервувати одне місце двічі.

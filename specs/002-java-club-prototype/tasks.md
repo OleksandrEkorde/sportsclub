@@ -161,8 +161,8 @@
 
 ## Phase 8: Convergence
 
-- [ ] T042 Узгодити фактичну послідовність придбання абонемента й перевірки доступу з `docs/sequence.mmd` у `src/club/ClubMember.java`, `src/club/Membership.java` і `src/club/AccessControlSystem.java` per SC-004 (partial)
-- [ ] T043 Замінити англомовні назви станів у консольному виведенні на українські «Активний», «Заморожений» і «Прострочений» у `src/club/ClubMember.java` і `src/club/SportsClubDemo.java` per FR-002, SC-002, US1/AC1, US3/AC1 (contradicts)
-- [ ] T044 Обмежити перевірку доступу абонементом у стані `Active`, щоб заморожений абонемент не проходив перевірку у `src/club/Membership.java` і `src/club/AccessControlSystem.java` per FR-014, Edge Cases (contradicts)
-- [ ] T045 Дозволити `activate()` лише для переходу `Inactive -> Active` і заборонити повторну активацію `Cancelled` або `Expired` у `src/club/Membership.java` per docs/state.mmd, Edge Cases (contradicts)
-- [ ] T046 Перевіряти дійсне завершення періоду заморожування перед поновленням у `src/club/Membership.java` або явно відхиляти дострокове `reactivate()` відповідно до `US3/AC2` і `docs/state.mmd` per US3/AC2 (partial)
+- [X] T042 Узгодити фактичну послідовність придбання абонемента й перевірки доступу з `docs/sequence.mmd` у `src/club/ClubMember.java`, `src/club/Membership.java` і `src/club/AccessControlSystem.java` per SC-004 (partial)
+- [X] T043 Замінити англомовні назви станів у консольному виведенні на українські «Активний», «Заморожений» і «Прострочений» у `src/club/ClubMember.java` і `src/club/SportsClubDemo.java` per FR-002, SC-002, US1/AC1, US3/AC1 (contradicts)
+- [X] T044 Обмежити перевірку доступу абонементом у стані `Active`, щоб заморожений абонемент не проходив перевірку у `src/club/Membership.java` і `src/club/AccessControlSystem.java` per FR-014, Edge Cases (contradicts)
+- [X] T045 Дозволити `activate()` лише для переходу `Inactive -> Active` і заборонити повторну активацію `Cancelled` або `Expired` у `src/club/Membership.java` per docs/state.mmd, Edge Cases (contradicts)
+- [X] T046 Перевіряти дійсне завершення періоду заморожування перед поновленням у `src/club/Membership.java` або явно відхиляти дострокове `reactivate()` відповідно до `US3/AC2` і `docs/state.mmd` per US3/AC2 (partial)

@@ -7,6 +7,7 @@ public class Membership {
     private LocalDate startDate;
     private LocalDate endDate;
     private String state;
+    private LocalDate frozenUntil;
     private final AccessControlSystem accessControlSystem;
 
     public Membership(String membershipId, LocalDate startDate, LocalDate endDate,
@@ -23,12 +24,15 @@ public class Membership {
         return membershipId != null && !membershipId.isEmpty()
                 && startDate != null && endDate != null
                 && !endDate.isBefore(startDate)
-                && (state.equals("Active") || state.equals("Frozen"))
+                && state.equals("Active")
                 && accessControlSystem != null;
     }
 
     public boolean activate() {
         refreshExpiredState(LocalDate.now());
+        if (!state.equals("Inactive")) {
+            return false;
+        }
         if (startDate != null && endDate != null && !endDate.isBefore(startDate)) {
             if (endDate.isBefore(LocalDate.now())) {
                 state = "Expired";
@@ -63,8 +67,7 @@ public class Membership {
             System.out.println("Заморожування відхилено: некоректний період.");
             return;
         }
-        startDate = newStartDate;
-        endDate = newEndDate;
+        frozenUntil = newEndDate;
         state = "Frozen";
     }
 
@@ -79,7 +82,12 @@ public class Membership {
     public void reactivate() {
         refreshExpiredState(LocalDate.now());
         if (state.equals("Frozen")) {
+            if (frozenUntil != null && frozenUntil.isAfter(LocalDate.now())) {
+                System.out.println("Поновлення відхилено: період заморожування ще триває.");
+                return;
+            }
             state = "Active";
+            frozenUntil = null;
             return;
         }
         System.out.println("Поновлення відхилено: абонемент не заморожено.");

@@ -54,6 +54,7 @@ class Membership {
   -LocalDate startDate
   -LocalDate endDate
   -String state
+  -LocalDate frozenUntil
   -AccessControlSystem accessControlSystem
   +freeze(startDate: LocalDate, endDate: LocalDate) void
   +freeze(days: int) void
