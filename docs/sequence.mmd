@@ -11,7 +11,7 @@ participant Hall
 participant Administrator
 participant IClassSchedule
 
-Note over ClubParticipant,IClassSchedule: Лінії позначають усі типи з класної діаграми; абстрактний клас та інтерфейс не є екземплярами.
+Note over ClubParticipant,IClassSchedule: Лінії позначають усі типи з класної діаграми, абстрактний клас та інтерфейс не є екземплярами.
 
 rect rgb(235, 245, 255)
   Note over ClubMember,Visit: Купівля абонемента та бронювання заняття
@@ -23,7 +23,7 @@ rect rgb(235, 245, 255)
   AccessControlSystem-->>ClubMember: доступ підтверджено
   ClubMember->>ClubMember: bookSession(session)
   ClubMember->>TrainingSession: reserveSeatIfAvailable()
-  Note over ClubMember,TrainingSession: Перевірка місткості й резервування атомарні; конкурентні запити не можуть зарезервувати одне місце двічі.
+  Note over ClubMember,TrainingSession: Перевірка місткості й резервування атомарні, конкурентні запити не можуть зарезервувати одне місце двічі.
   alt Місце зарезервовано
     TrainingSession-->>ClubMember: reservation = true
     ClubMember->>Visit: Visit(visitId, visitDate, session, member)
@@ -56,14 +56,14 @@ rect rgb(255, 248, 230)
   Administrator->>Hall: getOccupancy()
   Hall-->>Administrator: currentOccupancy = поточна кількість зареєстрованих
   alt Запланованих занять немає
-    Hall-->>Administrator: forecast = немає занять; availableSeats = maxCapacity
+    Hall-->>Administrator: forecast = немає занять, availableSeats = maxCapacity
   else Є заплановані заняття
     Hall->>TrainingSession: getAvailableSeats()
-    TrainingSession-->>Hall: availableSeats для майбутнього заняття; прогноз = capacity - availableSeats
+    TrainingSession-->>Hall: availableSeats для майбутнього заняття, прогноз = capacity - availableSeats
     alt Досягнуто ліміт залу
-      Hall-->>Administrator: currentOccupancy; прогнозований зал повністю зайнятий; availableSeats = 0
+      Hall-->>Administrator: currentOccupancy, прогнозований зал повністю зайнятий, availableSeats = 0
     else Є вільні місця
-      Hall-->>Administrator: currentOccupancy; прогнозована кількість зайнятих і вільних місць
+      Hall-->>Administrator: currentOccupancy, прогнозована кількість зайнятих і вільних місць
     end
   end
 end
@@ -74,7 +74,7 @@ rect rgb(255, 240, 245)
   ClubMember->>Membership: validate()
   ClubMember->>Membership: freeze(startDate, endDate)
   alt Активний абонемент і коректний період
-    Membership-->>ClubMember: state = Frozen; resumeDate = endDate
+    Membership-->>ClubMember: state = Frozen, resumeDate = endDate
     ClubMember->>Membership: reactivate()
     Membership-->>ClubMember: state = Active
   else Абонемент уже заморожений

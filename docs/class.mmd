@@ -73,7 +73,7 @@ class Membership {
 
 class Visit {
   +String visitId
-  +Date visitDate
+  -LocalDate visitDate
   +Visit(visitId, visitDate, session, member)
 }
 
@@ -86,8 +86,8 @@ class AccessControlSystem {
 class TrainingSession {
   +TrainingSession(sessionId, startTime, endTime, capacity, hall)
   +String sessionId
-  +Date startTime
-  +Date endTime
+  -LocalDateTime startTime
+  -LocalDateTime endTime
   +int capacity
   +Hall hall
   -int reservedSeats
@@ -108,7 +108,7 @@ class Hall {
   +registerOccupancy(seats: int) void
   +addSession(session: TrainingSession) void
   +getSessions() List
-  +isWithinOpeningHours(startTime: Date, endTime: Date) boolean
+  +isWithinOpeningHours(startTime: LocalDateTime, endTime: LocalDateTime) boolean
 }
 
 ClubParticipant <|-- ClubMember
