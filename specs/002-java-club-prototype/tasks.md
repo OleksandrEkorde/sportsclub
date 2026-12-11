@@ -1,0 +1,153 @@
+# Tasks: Імітаційний прототип системи спортивного клубу
+
+**Input**: Design documents from `/specs/002-java-club-prototype/`
+
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/, quickstart.md
+
+**Tests**: Tests are not separately requested; validation is performed through compilation and console demonstration.
+
+**Organization**: Tasks are grouped by user story to enable independent implementation and testing.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- Tasks include exact repository paths.
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: Initialize the minimal Java project structure.
+
+- [ ] T001 Створити каталог вихідного коду `src/club/` і каталог компіляції `out/` у корені проєкту
+- [ ] T002 [P] Створити точку входу консольної демонстрації `src/club/SportsClubDemo.java`
+- [ ] T003 [P] Додати базовий кореневий опис запуску у `README.md`
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Implement shared types and interfaces required by every user story.
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete.
+
+- [ ] T004 Створити абстрактний базовий клас `ClubParticipant` з атрибутами `participantId`, `name` і абстрактним `getRole()` у `src/club/ClubParticipant.java`
+- [ ] T005 Створити інтерфейс розкладу `IClassSchedule` з `viewSchedule()` і `updateSchedule(TrainingSession)` у `src/club/IClassSchedule.java`
+- [ ] T006 [P] Створити модель залу `Hall` із місткістю, поточною заповненістю та перевіркою робочих годин у `src/club/Hall.java`
+- [ ] T007 [P] Створити модель заняття `TrainingSession` із перевіркою даних і резервуванням місця у `src/club/TrainingSession.java`
+- [ ] T008 Створити модель відвідування `Visit` із ідентифікатором, датою, членом і заняттям у `src/club/Visit.java`
+- [ ] T009 Створити систему контролю доступу `AccessControlSystem` із перевіркою члена й абонемента у `src/club/AccessControlSystem.java`
+- [ ] T010 Створити консольний конструктор демонстраційних даних у `src/club/SportsClubDemo.java`
+
+**Checkpoint**: Foundation ready - shared classes and dependencies are available.
+
+---
+
+## Phase 3: User Story 1 - Purchase and Book (Priority: P1) 🎯 MVP
+
+**Goal**: Demonstrate membership purchase and session booking, including duplicate and full-capacity rejection.
+
+**Independent Test**: Run `SportsClubDemo` with an active membership and an available seat; verify purchase, successful booking, repeated-booking rejection, and full-session rejection.
+
+- [ ] T011 [P] [US1] Створити модель `Membership` зі станами, датами, валідатором і методом реактивації у `src/club/Membership.java`
+- [ ] T012 [P] [US1] Реалізувати перевантажені методи `freeze(LocalDate, LocalDate)` і `freeze(int)` у `src/club/Membership.java`
+- [ ] T013 [US1] Реалізувати клас `ClubMember`, успадкування від `ClubParticipant`, операції придбання та бронювання у `src/club/ClubMember.java`
+- [ ] T014 [US1] Забезпечити явне впровадження `AccessControlSystem` у конструкторі `Membership` у `src/club/Membership.java`
+- [ ] T015 [US1] Реалізувати перевірку повторного бронювання одного заняття одним членом у `src/club/ClubMember.java`
+- [ ] T016 [US1] Реалізувати успішне й відхилене бронювання через `Visit` і `TrainingSession` у `src/club/ClubMember.java`
+- [ ] T017 [US1] Додати послідовність придбання абонемента й бронювання до `src/club/SportsClubDemo.java`
+
+**Checkpoint**: User Story 1 works independently and demonstrates purchase and booking behavior.
+
+---
+
+## Phase 4: User Story 2 - Schedule and Occupancy (Priority: P2)
+
+**Goal**: Demonstrate instructor schedule creation and administrator occupancy reporting.
+
+**Independent Test**: Run the demo to verify a valid session is added to the schedule and the administrator reports available seats and occupancy.
+
+- [ ] T018 [P] [US2] Реалізувати клас `Instructor` з успадкуванням, роллю та створенням заняття у `src/club/Instructor.java`
+- [ ] T019 [P] [US2] Реалізувати клас `Administrator` з переглядом розкладу і заповненості залу у `src/club/Administrator.java`
+- [ ] T020 [US2] Реалізувати контракт `IClassSchedule` у класах ролей `ClubMember`, `Instructor` і `Administrator` у `src/club/`
+- [ ] T021 [US2] Додати валідацію тренувального заняття: повні дані, допустимий час і місткість у `src/club/TrainingSession.java`
+- [ ] T022 [US2] Додати консольну демонстрацію створення розкладу й перегляду заповненості у `src/club/SportsClubDemo.java`
+- [ ] T023 [US2] Додати консольне відхилення некоректних даних заняття і відсутності запланованих занять у `src/club/SportsClubDemo.java`
+
+**Checkpoint**: User Stories 1 and 2 work together and remain independently observable.
+
+---
+
+## Phase 5: User Story 3 - Freeze Membership (Priority: P3)
+
+**Goal**: Demonstrate `Active -> Frozen -> Active` membership state transitions.
+
+**Independent Test**: Run the demo with an active membership, freeze it by date range or days, then reactivate it and verify Ukrainian state messages.
+
+- [ ] T024 [P] [US3] Реалізувати стани і переходи абонемента у `src/club/Membership.java`
+- [ ] T025 [US3] Реалізувати операцію `freezeMembership(Membership)` у `src/club/ClubMember.java`
+- [ ] T026 [US3] Додати перевірку некоректного періоду, повторного заморожування, прострочення та ануляції у `src/club/Membership.java`
+- [ ] T027 [US3] Додати консольну демонстрацію заморожування і реактивації до `src/club/SportsClubDemo.java`
+- [ ] T028 [US3] Узгодити переходи станів з діаграмою `docs/state.mmd` і перевірити відсутність зворотних незаконних переходів
+
+**Checkpoint**: All three user stories are independently demonstrable and compose into one run.
+
+---
+
+## Phase 6: Polish & Cross-Cutting Concerns
+
+**Purpose**: Complete documentation, UML/CRC consistency, and root-level validation.
+
+- [ ] T029 Оновити консольні класи й демонстраційні виклики відповідно до `docs/sequence.mmd`
+- [ ] T030 Порівняти кожний клас, атрибут і метод із `docs/class.mmd` і виправити розбіжності
+- [ ] T031 Перевірити атрибути ролей і варіанти використання за `docs/usecase.puml`
+- [ ] T032 Актуалізувати CRC-картки усіх реалізованих класів у `docs/crc.xlsx`
+- [ ] T033 Перевірити відповідаючі методи і стани у `docs/state.mmd`
+- [ ] T034 Доповнити `README.md` точними командами компіляції та запуску з кореня проєкту
+- [ ] T035 Виконати компіляцію `javac -encoding UTF-8 -d out src/club/*.java` і усунути помилки
+- [ ] T036 Виконати запуск `java -Dfile.encoding=UTF-8 -cp out club.SportsClubDemo`
+- [ ] T037 Перевірити консольні українськомовні повідомлення за контрактом `specs/002-java-club-prototype/contracts/console-contract.md`
+- [ ] T038 Провести фінальну перевірку відсутності зовнішніх залежностей, мережі, бази даних і файлової роботи предметних даних
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: No dependencies.
+- **Foundational (Phase 2)**: Depends on Setup completion and blocks all user stories.
+- **User Stories (Phase 3+)**: Depend on Foundational completion; P1 → P2 → P3 is the recommended order.
+- **Polish (Final Phase)**: Depends on all selected user stories.
+
+### User Story Dependencies
+
+- **User Story 1 (P1)**: Depends only on Foundational classes.
+- **User Story 2 (P2)**: Depends on Foundational; uses session and hall models from P1 foundation.
+- **User Story 3 (P3)**: Depends on Membership foundation and integrates ClubMember booking scenarios.
+
+### Parallel Opportunities
+
+- T003 can run alongside T002.
+- T006-T009 can run in parallel after the foundational class headers are defined.
+- T011-T012 can run in parallel with the initial ClubMember structure.
+- US2 role classes T018-T019 can be implemented in parallel.
+- Documentation consistency tasks T030-T033 can run independently after implementation.
+
+---
+
+## Implementation Strategy
+
+### MVP First (User Story 1 Only)
+
+1. Complete Phase 1: Setup.
+2. Complete Phase 2: Foundational.
+3. Complete Phase 3: User Story 1.
+4. Compile and run the demo.
+5. Stop and validate membership purchase and booking independently.
+
+### Incremental Delivery
+
+1. Deliver P1 purchase and booking.
+2. Add P2 schedule and occupancy.
+3. Add P3 freeze and reactivate.
+4. Complete documentation, CRC, UML consistency, README and final console validation.
