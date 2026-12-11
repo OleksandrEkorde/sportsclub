@@ -49,12 +49,11 @@
 **Independent Test**: Run `SportsClubDemo` with an active membership and an available seat; verify purchase, successful booking, repeated-booking rejection, and full-session rejection.
 
 - [ ] T011 [P] [US1] Створити модель `Membership` зі станами, датами, валідатором і методом реактивації у `src/club/Membership.java`
-- [ ] T012 [P] [US1] Реалізувати перевантажені методи `freeze(LocalDate, LocalDate)` і `freeze(int)` у `src/club/Membership.java`
-- [ ] T013 [US1] Реалізувати клас `ClubMember`, успадкування від `ClubParticipant`, операції придбання та бронювання у `src/club/ClubMember.java`
-- [ ] T014 [US1] Забезпечити явне впровадження `AccessControlSystem` у конструкторі `Membership` у `src/club/Membership.java`
-- [ ] T015 [US1] Реалізувати перевірку повторного бронювання одного заняття одним членом у `src/club/ClubMember.java`
-- [ ] T016 [US1] Реалізувати успішне й відхилене бронювання через `Visit` і `TrainingSession` у `src/club/ClubMember.java`
-- [ ] T017 [US1] Додати послідовність придбання абонемента й бронювання до `src/club/SportsClubDemo.java`
+- [ ] T012 [US1] Реалізувати клас `ClubMember`, успадкування від `ClubParticipant`, операції придбання та бронювання у `src/club/ClubMember.java`
+- [ ] T013 [US1] Забезпечити явне впровадження `AccessControlSystem` у конструкторі `Membership` у `src/club/Membership.java`
+- [ ] T014 [US1] Реалізувати перевірку повторного бронювання одного заняття одним членом у `src/club/ClubMember.java`
+- [ ] T015 [US1] Реалізувати успішне й відхилене бронювання через `Visit` і `TrainingSession` у `src/club/ClubMember.java`
+- [ ] T016 [US1] Додати послідовність придбання абонемента й бронювання до `src/club/SportsClubDemo.java`
 
 **Checkpoint**: User Story 1 works independently and demonstrates purchase and booking behavior.
 
@@ -66,12 +65,12 @@
 
 **Independent Test**: Run the demo to verify a valid session is added to the schedule and the administrator reports available seats and occupancy.
 
-- [ ] T018 [P] [US2] Реалізувати клас `Instructor` з успадкуванням, роллю та створенням заняття у `src/club/Instructor.java`
-- [ ] T019 [P] [US2] Реалізувати клас `Administrator` з переглядом розкладу і заповненості залу у `src/club/Administrator.java`
-- [ ] T020 [US2] Реалізувати контракт `IClassSchedule` у класах ролей `ClubMember`, `Instructor` і `Administrator` у `src/club/`
-- [ ] T021 [US2] Додати валідацію тренувального заняття: повні дані, допустимий час і місткість у `src/club/TrainingSession.java`
-- [ ] T022 [US2] Додати консольну демонстрацію створення розкладу й перегляду заповненості у `src/club/SportsClubDemo.java`
-- [ ] T023 [US2] Додати консольне відхилення некоректних даних заняття і відсутності запланованих занять у `src/club/SportsClubDemo.java`
+- [ ] T017 [P] [US2] Реалізувати клас `Instructor` з успадкуванням, роллю та створенням заняття у `src/club/Instructor.java`
+- [ ] T018 [P] [US2] Реалізувати клас `Administrator` з переглядом розкладу і заповненості залу у `src/club/Administrator.java`
+- [ ] T019 [US2] Реалізувати контракт `IClassSchedule` у класах ролей `ClubMember`, `Instructor` і `Administrator` у `src/club/`
+- [ ] T020 [US2] Додати валідацію тренувального заняття: повні дані, допустимий час і місткість у `src/club/TrainingSession.java`
+- [ ] T021 [US2] Додати консольну демонстрацію створення розкладу й перегляду заповненості у `src/club/SportsClubDemo.java`
+- [ ] T022 [US2] Додати консольне відхилення некоректних даних заняття і відсутності запланованих занять у `src/club/SportsClubDemo.java`
 
 **Checkpoint**: User Stories 1 and 2 work together and remain independently observable.
 
@@ -83,7 +82,8 @@
 
 **Independent Test**: Run the demo with an active membership, freeze it by date range or days, then reactivate it and verify Ukrainian state messages.
 
-- [ ] T024 [P] [US3] Реалізувати стани і переходи абонемента у `src/club/Membership.java`
+- [ ] T023 [P] [US3] Реалізувати стани і переходи абонемента у `src/club/Membership.java`
+- [ ] T024 [P] [US3] Реалізувати перевантажені методи `freeze(LocalDate, LocalDate)` і `freeze(int)` у `src/club/Membership.java`
 - [ ] T025 [US3] Реалізувати операцію `freezeMembership(Membership)` у `src/club/ClubMember.java`
 - [ ] T026 [US3] Додати перевірку некоректного періоду, повторного заморожування, прострочення та ануляції у `src/club/Membership.java`
 - [ ] T027 [US3] Додати консольну демонстрацію заморожування і реактивації до `src/club/SportsClubDemo.java`
@@ -101,10 +101,10 @@
 - [ ] T030 Порівняти кожний клас, атрибут і метод із `docs/class.mmd` і виправити розбіжності
 - [ ] T031 Перевірити атрибути ролей і варіанти використання за `docs/usecase.puml`
 - [ ] T032 Актуалізувати CRC-картки усіх реалізованих класів у `docs/crc.xlsx`
-- [ ] T033 Перевірити відповідаючі методи і стани у `docs/state.mmd`
-- [ ] T034 Доповнити `README.md` точними командами компіляції та запуску з кореня проєкту
+- [ ] T033 Перевірити переходи станів у `docs/state.mmd`
+- [ ] T034 Доповнити `README.md` однією послідовністю точних команд компіляції та запуску з кореня проєкту
 - [ ] T035 Виконати компіляцію `javac -encoding UTF-8 -d out src/club/*.java` і усунути помилки
-- [ ] T036 Виконати запуск `java -Dfile.encoding=UTF-8 -cp out club.SportsClubDemo`
+- [ ] T036 Виконати запуск `java -Dfile.encoding=UTF-8 -cp out club.SportsClubDemo` і перевірити його завершення менше ніж за 1 секунду
 - [ ] T037 Перевірити консольні українськомовні повідомлення за контрактом `specs/002-java-club-prototype/contracts/console-contract.md`
 - [ ] T038 Провести фінальну перевірку відсутності зовнішніх залежностей, мережі, бази даних і файлової роботи предметних даних
 
