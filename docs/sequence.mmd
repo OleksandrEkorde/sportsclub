@@ -1,43 +1,42 @@
 sequenceDiagram
 autonumber
+box rgb(230,240,255) view
 participant WebPage
+participant SportsclubWebView
+end
+box rgb(240,230,255) infrastructure
 participant ExpressWebServer
+end
+box rgb(230,255,230) controller
 participant SportsclubController
+end
+box rgb(255,245,220) model
 participant VisitService
 participant AccessControlSystem
 participant VisitPersistenceService
+end
+box rgb(240,230,255) infrastructure
 participant SqliteVisitPersistenceService
-participant SportsclubWebView
-
-WebPage->>ExpressWebServer: GET /api/sportsclub
-ExpressWebServer->>SportsclubController: findAll()
-SportsclubController->>VisitService: findAll()
-VisitService->>VisitPersistenceService: findAll()
-VisitPersistenceService->>SqliteVisitPersistenceService: SELECT visitId, visitDate
-SqliteVisitPersistenceService-->>VisitPersistenceService: рядки SQLite
-VisitPersistenceService-->>VisitService: Visit[]
-VisitService-->>SportsclubController: Visit[]
-SportsclubController-->>ExpressWebServer: Visit[]
-ExpressWebServer->>SportsclubWebView: successVisits()
-SportsclubWebView-->>ExpressWebServer: 200 і JSON
-ExpressWebServer-->>WebPage: 200
+end
 
 WebPage->>ExpressWebServer: POST /api/sportsclub
 ExpressWebServer->>SportsclubController: create(body)
 SportsclubController->>VisitService: create(data)
 VisitService->>AccessControlSystem: canChangeVisits()
 alt активний Membership і валідні дані
-  VisitService->>VisitPersistenceService: findById/save
-  VisitPersistenceService->>SqliteVisitPersistenceService: SELECT/INSERT
+  VisitService->>VisitPersistenceService: findById, save
+  VisitPersistenceService->>SqliteVisitPersistenceService: SELECT, INSERT
   VisitService-->>SportsclubController: success(Visit)
   SportsclubController-->>ExpressWebServer: success
   ExpressWebServer->>SportsclubWebView: successCreated()
-  SportsclubWebView-->>ExpressWebServer: 201 і JSON
-else некоректні дані
+  SportsclubWebView-->>ExpressWebServer: 201 і JSON з message
+else некоректні дані або дублікат visitId
   VisitService-->>SportsclubController: INVALID
   ExpressWebServer->>SportsclubWebView: operationResult()
-  SportsclubWebView-->>ExpressWebServer: 400
-else дублікат або неактивний Membership
+  SportsclubWebView-->>ExpressWebServer: 400 і JSON з message
+else неактивний Membership
   VisitService-->>SportsclubController: CONFLICT
-  SportsclubWebView-->>ExpressWebServer: 409
+  ExpressWebServer->>SportsclubWebView: operationResult()
+  SportsclubWebView-->>ExpressWebServer: 409 і JSON з message
 end
+ExpressWebServer-->>WebPage: відповідь JSON

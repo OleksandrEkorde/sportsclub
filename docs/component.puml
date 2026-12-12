@@ -3,34 +3,31 @@ skinparam componentStyle rectangle
 
 actor "Користувач" as User
 
-package "public" {
-  component "Вебсторінка" as WebPage
+package view {
+  component "Вебсторінка\nindex.html, script.js, style.css" as WebPage
+  component "SportsclubWebView" as WebView
 }
 
-package "domain" {
+package controller {
+  component "SportsclubController" as Controller
+}
+
+package model {
   component "Visit" as Visit
   component "Membership" as Membership
   component "VisitService" as VisitService
   component "AccessControlSystem" as AccessControl
-}
-
-package "MVC" {
-  component "SportsclubController" as Controller
-  component "SportsclubWebView" as WebView
-}
-
-package "persistence" {
   interface "VisitPersistenceService" as Persistence
+}
+
+package infrastructure {
+  interface "WebServer" as WebServer
+  component "ExpressWebServer" as Express
   component "SqliteVisitPersistenceService" as Sqlite
 }
 
-package "infrastructure" {
-  interface "WebServer" as WebServer
-  component "ExpressWebServer" as Express
-}
-
-node "Express localhost:8080" as Server
-database "SQLite data/sportsclub.sqlite" as Database
+node "Express вебсервер\nlocalhost:8080" as Server
+database "SQLite\ndata/sportsclub.sqlite" as Database
 
 User --> WebPage
 WebPage --> Server

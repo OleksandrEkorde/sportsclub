@@ -1,7 +1,7 @@
 classDiagram
 direction TB
 
-namespace domain {
+namespace model {
   class Visit
   class Membership
   class AccessControlSystem
@@ -14,21 +14,21 @@ namespace domain {
   class Hall
   class IClassSchedule
   class OperationResult
+  class VisitPersistenceService
 }
 
-namespace mvc {
-  class SportsclubController
+namespace view {
   class SportsclubWebView
 }
 
-namespace persistence {
-  class VisitPersistenceService
-  class SqliteVisitPersistenceService
+namespace controller {
+  class SportsclubController
 }
 
 namespace infrastructure {
   class WebServer
   class ExpressWebServer
+  class SqliteVisitPersistenceService
 }
 
 VisitService --> AccessControlSystem
