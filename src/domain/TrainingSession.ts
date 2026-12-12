@@ -1,6 +1,8 @@
 import { Hall } from "./Hall.js";
 
 export class TrainingSession {
+  private reservedSeats = 0;
+
   constructor(
     public readonly sessionId: string,
     public readonly startTime: string,
@@ -19,6 +21,17 @@ export class TrainingSession {
   }
 
   availablePlaces(): number {
-    return this.capacity;
+    return Math.max(0, this.capacity - this.reservedSeats);
+  }
+
+  reserveSeatIfAvailable(): boolean {
+    if (this.reservedSeats >= this.capacity) {
+      return false;
+    }
+    if (!this.hall.registerOccupancy(1)) {
+      return false;
+    }
+    this.reservedSeats++;
+    return true;
   }
 }
