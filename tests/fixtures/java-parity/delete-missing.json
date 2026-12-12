@@ -1,0 +1,10 @@
+{
+  "name": "reject delete of unknown visit",
+  "method": "DELETE",
+  "route": "/api/sportsclub/MISSING",
+  "initialDatabase": [],
+  "requestBody": null,
+  "expectedStatus": 404,
+  "expectedBody": { "message": "Об'єкт не знайдено." },
+  "finalDatabase": []
+}

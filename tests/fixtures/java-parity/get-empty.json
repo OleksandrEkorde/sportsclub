@@ -1,0 +1,10 @@
+{
+  "name": "empty visit list",
+  "method": "GET",
+  "route": "/api/sportsclub",
+  "initialDatabase": [],
+  "requestBody": null,
+  "expectedStatus": 200,
+  "expectedBody": [],
+  "finalDatabase": []
+}

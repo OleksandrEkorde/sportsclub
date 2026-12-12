@@ -1,14 +1,8 @@
 stateDiagram-v2
-[*] --> Inactive
-
-Inactive --> Active : purchaseMembership [оплату підтверджено]
-Active --> Active : bookSession [є вільне місце] / створити Visit
-Active --> Active : bookSession [місць немає] / відхилити бронювання
-Active --> Active : bookSession [заняття вже заброновано] / відхилити дубль
-Active --> Frozen : freeze [період коректний]
-Frozen --> Active : reactivate [період завершився або поновлення]
-Active --> Expired : строк дії завершився
-Active --> Cancelled : скасувати абонемент
-Inactive --> Cancelled : скасувати до активації
-Expired --> [*]
-Cancelled --> [*]
+[*] --> Absent
+Absent --> Present : POST валідного Visit
+Present --> Present : PUT дати валідного запису
+Present --> Absent : DELETE наявного запису
+Present --> Present : повторне створення або неактивний Membership / відхилити зміни
+Present --> Present : видалення невідомого запису / відхилити 404
+Absent --> Absent : читання порожньої таблиці / 200 []

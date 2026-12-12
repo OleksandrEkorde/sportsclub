@@ -1,70 +1,46 @@
 classDiagram
 direction TB
 
-namespace model {
-  class Membership {
-    -VisitPersistenceService visitPersistenceService
-    +readVisits() OperationResult
-    +addVisit(visit) OperationResult
-    +updateVisit(id, date) OperationResult
-    +deleteVisit(id) OperationResult
-  }
-  class Visit {
-    +String visitId
-    -LocalDate visitDate
-  }
-  class VisitPersistenceService {
-    <<interface>>
-    +save(visit)
-    +findAll()
-    +findById(id)
-    +update(id, visit)
-    +delete(id)
-  }
+namespace domain {
+  class Visit
+  class Membership
+  class AccessControlSystem
+  class VisitService
+  class ClubParticipant
+  class ClubMember
+  class Instructor
+  class Administrator
+  class TrainingSession
+  class Hall
+  class IClassSchedule
+  class OperationResult
 }
 
-namespace view {
-  class sportsclubWebView {
-    +read(result) WebResponse
-    +add(result) WebResponse
-    +update(result) WebResponse
-    +delete(result) WebResponse
-  }
-  class WebPage {
-    <<static>>
-    index.html
-    script.js
-    style.css
-  }
+namespace mvc {
+  class SportsclubController
+  class SportsclubWebView
 }
 
-namespace controller {
-  class sportsclubController {
-    +read() WebResponse
-    +add(id, date) WebResponse
-    +update(id, date) WebResponse
-    +delete(id) WebResponse
-  }
+namespace persistence {
+  class VisitPersistenceService
+  class SqliteVisitPersistenceService
 }
 
 namespace infrastructure {
-  class WebServer {
-    <<interface>>
-    +start(controller, port)
-  }
-  class JavalinWebServer
-  class SqliteVisitPersistenceService
-  class PersistenceModule
-  class SportsClubDemo
+  class WebServer
+  class ExpressWebServer
 }
 
-Membership --> Visit
-Membership --> VisitPersistenceService
+VisitService --> AccessControlSystem
+VisitService --> VisitPersistenceService
+VisitService --> Visit
+AccessControlSystem --> Membership
 VisitPersistenceService <|.. SqliteVisitPersistenceService
-PersistenceModule --> VisitPersistenceService
-PersistenceModule --> WebServer
-WebServer <|.. JavalinWebServer
-sportsclubController --> Membership
-sportsclubController --> sportsclubWebView
-JavalinWebServer --> sportsclubController
-WebPage --> JavalinWebServer
+SportsclubController --> VisitService
+SportsclubWebView --> OperationResult
+ExpressWebServer --> SportsclubController
+ExpressWebServer --> SportsclubWebView
+WebServer <|.. ExpressWebServer
+ClubMember --|> ClubParticipant
+Instructor --|> ClubParticipant
+Administrator --|> ClubParticipant

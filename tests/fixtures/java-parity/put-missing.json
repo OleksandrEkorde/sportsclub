@@ -1,0 +1,10 @@
+{
+  "name": "reject unknown visit",
+  "method": "PUT",
+  "route": "/api/sportsclub/MISSING",
+  "initialDatabase": [],
+  "requestBody": { "visitDate": "2026-12-14" },
+  "expectedStatus": 404,
+  "expectedBody": { "message": "Об'єкт не знайдено." },
+  "finalDatabase": []
+}

@@ -1,93 +1,43 @@
 sequenceDiagram
 autonumber
+participant WebPage
+participant ExpressWebServer
+participant SportsclubController
+participant VisitService
+participant AccessControlSystem
+participant VisitPersistenceService
+participant SqliteVisitPersistenceService
+participant SportsclubWebView
 
-box view
-  participant WebPage
-  participant sportsclubWebView
-end
-box controller
-  participant sportsclubController
-end
-box model
-  participant Membership
-  participant VisitPersistenceService
-  participant Visit
-end
-box infrastructure
-  participant JavalinWebServer
-  participant SqliteVisitPersistenceService
-  participant SportsClubDemo
-  participant Guice
-  participant PersistenceModule
-end
-
-SportsClubDemo->>Guice: createInjector(PersistenceModule)
-Guice->>PersistenceModule: configure()
-PersistenceModule-->>Guice: прив'язки сервісів і Javalin
-SportsClubDemo->>sportsclubController: створити з Membership і WebView
-SportsClubDemo->>JavalinWebServer: start(controller, 8080)
-
-WebPage->>JavalinWebServer: GET /api/sportsclub
-JavalinWebServer->>sportsclubController: read()
-sportsclubController->>Membership: readVisits()
-Membership->>VisitPersistenceService: findAll()
+WebPage->>ExpressWebServer: GET /api/sportsclub
+ExpressWebServer->>SportsclubController: findAll()
+SportsclubController->>VisitService: findAll()
+VisitService->>VisitPersistenceService: findAll()
 VisitPersistenceService->>SqliteVisitPersistenceService: SELECT visitId, visitDate
 SqliteVisitPersistenceService-->>VisitPersistenceService: рядки SQLite
-VisitPersistenceService-->>Membership: List<Visit>
-Membership-->>sportsclubController: OperationResult
-sportsclubController->>sportsclubWebView: read(result)
-sportsclubWebView-->>JavalinWebServer: 200 і JSON-список
-JavalinWebServer-->>WebPage: Відповідь 200
+VisitPersistenceService-->>VisitService: Visit[]
+VisitService-->>SportsclubController: Visit[]
+SportsclubController-->>ExpressWebServer: Visit[]
+ExpressWebServer->>SportsclubWebView: successVisits()
+SportsclubWebView-->>ExpressWebServer: 200 і JSON
+ExpressWebServer-->>WebPage: 200
 
-WebPage->>JavalinWebServer: POST /api/sportsclub
-JavalinWebServer->>sportsclubController: add(id, date)
-sportsclubController->>Visit: створити Visit
-sportsclubController->>Membership: addVisit(visit)
-alt Дані валідні, Membership активний і id унікальний
-  Membership->>VisitPersistenceService: save(visit)
-  VisitPersistenceService->>SqliteVisitPersistenceService: INSERT
-  SqliteVisitPersistenceService-->>VisitPersistenceService: успіх
-  Membership-->>sportsclubController: успіх
-  sportsclubController->>sportsclubWebView: add(result)
-  sportsclubWebView-->>JavalinWebServer: 201 і повідомлення
-else Дані помилкові
-  Membership-->>sportsclubController: INVALID_DATA
-  sportsclubController->>sportsclubWebView: add(result)
-  sportsclubWebView-->>JavalinWebServer: 400
-else Membership не активний
-  Membership-->>sportsclubController: CHANGE_FORBIDDEN
-  sportsclubController->>sportsclubWebView: add(result)
-  sportsclubWebView-->>JavalinWebServer: 409
-end
-
-WebPage->>JavalinWebServer: PUT /api/sportsclub/{id}
-JavalinWebServer->>sportsclubController: update(id, date)
-sportsclubController->>Membership: updateVisit(id, date)
-Membership->>VisitPersistenceService: findById(id), update(id, visit)
-VisitPersistenceService->>SqliteVisitPersistenceService: UPDATE
-alt Наявний запис
-  SqliteVisitPersistenceService-->>Membership: успіх
-  Membership-->>sportsclubController: успіх
-  sportsclubController->>sportsclubWebView: update(result)
-  sportsclubWebView-->>JavalinWebServer: 200
-else Запис відсутній
-  Membership-->>sportsclubController: NOT_FOUND
-  sportsclubController->>sportsclubWebView: update(result)
-  sportsclubWebView-->>JavalinWebServer: 404
-end
-
-WebPage->>JavalinWebServer: DELETE /api/sportsclub/{id}
-JavalinWebServer->>sportsclubController: delete(id)
-sportsclubController->>Membership: deleteVisit(id)
-Membership->>VisitPersistenceService: findById(id), delete(id)
-VisitPersistenceService->>SqliteVisitPersistenceService: DELETE
-alt Наявний запис
-  SqliteVisitPersistenceService-->>Membership: успіх
-  Membership-->>sportsclubController: успіх
-  sportsclubController->>sportsclubWebView: delete(result)
-  sportsclubWebView-->>JavalinWebServer: 200
-else Запис відсутній
-  Membership-->>sportsclubController: NOT_FOUND
-  sportsclubController->>sportsclubWebView: delete(result)
-  sportsclubWebView-->>JavalinWebServer: 404
+WebPage->>ExpressWebServer: POST /api/sportsclub
+ExpressWebServer->>SportsclubController: create(body)
+SportsclubController->>VisitService: create(data)
+VisitService->>AccessControlSystem: canChangeVisits()
+alt активний Membership і валідні дані
+  VisitService->>VisitPersistenceService: findById/save
+  VisitPersistenceService->>SqliteVisitPersistenceService: SELECT/INSERT
+  VisitService-->>SportsclubController: success(Visit)
+  SportsclubController-->>ExpressWebServer: success
+  ExpressWebServer->>SportsclubWebView: successCreated()
+  SportsclubWebView-->>ExpressWebServer: 201 і JSON
+else некоректні дані
+  VisitService-->>SportsclubController: INVALID
+  ExpressWebServer->>SportsclubWebView: operationResult()
+  SportsclubWebView-->>ExpressWebServer: 400
+else дублікат або неактивний Membership
+  VisitService-->>SportsclubController: CONFLICT
+  SportsclubWebView-->>ExpressWebServer: 409
 end

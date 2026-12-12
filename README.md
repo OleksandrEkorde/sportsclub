@@ -1,38 +1,38 @@
 # Вебзастосунок спортивного клубу
 
-Навчальний Java-проєкт предметної області «Спортивний клуб» надає локальний MVC-вебінтерфейс
+Навчальний TypeScript-проєкт предметної області «Спортивний клуб» надає локальний MVC-вебінтерфейс
 для перегляду й зміни відвідувань `Visit`, збережених у SQLite.
 
 ## Архітектура
 
-- Модель: `Membership`, `Visit` і `VisitPersistenceService`. `Membership` перевіряє предметні правила,
+- Модель: `Membership`, `Visit` і `VisitService`. `Membership` перевіряє предметні правила,
   а SQL знаходиться лише в `SqliteVisitPersistenceService`.
-- Контролер: `sportsclubController` отримує значення запиту і координує виклики моделі.
-- Вигляд: `sportsclubWebView` перетворює предметний результат у код HTTP і українське JSON-повідомлення.
-- Інфраструктура: `WebServer`, `JavalinWebServer`, SQLite-реалізація і модуль Google Guice.
+- Контролер: `SportsclubController` отримує значення запиту і координує виклики моделі.
+- Вигляд: `SportsclubWebView` перетворює предметний результат у код HTTP і JSON-повідомлення.
+- Інфраструктура: `WebServer`, `ExpressWebServer` і SQLite-реалізація.
 
 ## Вимоги
 
-- JDK 21
-- Maven 3.9 або новішої версії
+- Node.js 26
+- npm 11
 - Консоль у корені репозиторію
 
 ## Компіляція
 
 ```text
-mvn clean package
+npm.cmd install
+npm.cmd run typecheck
 ```
 
 ## Запуск
 
 ```text
-mvn clean package
-mvn exec:java '-Dexec.mainClass=club.SportsClubDemo'
+npm.cmd run dev
 ```
 
 Відкрити `http://localhost:8080/`. Сервер зупиняється комбінацією Ctrl+C.
 
-Статичні файли: `src/main/resources/public/index.html`, `script.js`, `style.css`.
+Статичні файли: `public/index.html`, `public/script.js`, `public/style.css`.
 Стиль вебсторінки: **Темний**. Сторінка не використовує зовнішні CSS- або JavaScript-бібліотеки.
 
 ## Маршрути
@@ -55,5 +55,7 @@ mvn exec:java '-Dexec.mainClass=club.SportsClubDemo'
 
 ## Збереження
 
-- SQLite-база: `target/sportsclub.db`
-- SQL-запити: лише в `club/persistence/SqliteVisitPersistenceService`
+- SQLite-база: `data/sportsclub.sqlite`
+- Тека `data/` і її локальні файли бази не комітяться до Git.
+- Unit-, integration- і HTTP-тести використовують тимчасові SQLite-файли й не залежать від наявності локальної БД.
+- SQL-запити: лише в `src/persistence/SqliteVisitPersistenceService.ts`

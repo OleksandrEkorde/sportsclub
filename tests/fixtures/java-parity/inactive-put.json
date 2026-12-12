@@ -1,0 +1,10 @@
+{
+  "name": "reject put with inactive membership",
+  "method": "PUT",
+  "route": "/api/sportsclub/V1",
+  "initialDatabase": [{ "visitId": "V1", "visitDate": "2026-12-12" }],
+  "requestBody": { "visitDate": "2026-12-14" },
+  "expectedStatus": 409,
+  "expectedBody": { "message": "Зміну відвідувань заборонено: абонемент не активний." },
+  "finalDatabase": [{ "visitId": "V1", "visitDate": "2026-12-12" }]
+}

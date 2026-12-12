@@ -21,6 +21,8 @@ npm.cmd run test:http
 npm.cmd run test:integration
 ```
 
+Тести створюють тимчасові ізольовані SQLite-файли і не залежать від наявності `data/sportsclub.sqlite`.
+
 ## Start locally
 
 ```powershell
@@ -28,6 +30,7 @@ npm.cmd run dev
 ```
 
 Відкрити `http://localhost:8080/`.
+Локальна база створюється автоматично у `data/sportsclub.sqlite`; теку `data/` не потрібно створювати вручну.
 
 ## Verify migration parity
 

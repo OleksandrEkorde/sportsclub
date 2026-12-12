@@ -1,0 +1,10 @@
+{
+  "name": "reject duplicate visitId",
+  "method": "POST",
+  "route": "/api/sportsclub",
+  "initialDatabase": [{ "visitId": "V1", "visitDate": "2026-12-12" }],
+  "requestBody": { "visitId": "V1", "visitDate": "2026-12-13" },
+  "expectedStatus": 400,
+  "expectedBody": { "message": "Дані не пройшли перевірку: visitId не може повторюватися." },
+  "finalDatabase": [{ "visitId": "V1", "visitDate": "2026-12-12" }]
+}

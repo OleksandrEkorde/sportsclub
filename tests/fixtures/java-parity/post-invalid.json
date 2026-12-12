@@ -1,0 +1,10 @@
+{
+  "name": "reject invalid visit",
+  "method": "POST",
+  "route": "/api/sportsclub",
+  "initialDatabase": [],
+  "requestBody": { "visitId": "", "visitDate": "invalid" },
+  "expectedStatus": 400,
+  "expectedBody": { "message": "Дані не пройшли перевірку: visitId і visitDate є обов'язковими." },
+  "finalDatabase": []
+}

@@ -1,0 +1,10 @@
+{
+  "name": "reject post with inactive membership",
+  "method": "POST",
+  "route": "/api/sportsclub",
+  "initialDatabase": [],
+  "requestBody": { "visitId": "V1", "visitDate": "2026-12-12" },
+  "expectedStatus": 409,
+  "expectedBody": { "message": "Зміну відвідувань заборонено: абонемент не активний." },
+  "finalDatabase": []
+}

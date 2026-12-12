@@ -18,13 +18,13 @@
 
 **Purpose**: Preserve the Java source and initialize the TypeScript project.
 
-- [ ] T001 Перемістити вихідні каталоги `src/` та `pom.xml` до `legacy-java/` без змін умісту.
-- [ ] T002 Скопіювати статичні ресурси `src/main/resources/public/` із незмінного `legacy-java/` до `public/index.html`, `public/script.js` і `public/style.css`.
-- [ ] T003 Створити Node.js-проєкт із `package.json`, TypeScript, Express, better-sqlite3, Vitest, Supertest і npm-сценаріїми в корені проєкту.
-- [ ] T004 Налаштувати суворий TypeScript у `tsconfig.json` і конфігурацію компіляції для Node.js.
-- [ ] T005 Налаштувати Vitest і Supertest у `vitest.config.ts` та сценарії `test`, `test:http` і `test:integration` у `package.json`.
-- [ ] T006 Створити базову структуру каталогів `src/domain/`, `src/controller/`, `src/view/`, `src/persistence/`, `src/infrastructure/`, `src/app/`, `tests/unit/`, `tests/integration/`, `tests/http/` і `public/`.
-- [ ] T007 Налаштувати команди `typecheck`, `dev` і `start` у `package.json` для суворої перевірки та запуску локального застосунку.
+- [X] T001 Перемістити вихідні каталоги `src/` та `pom.xml` до `legacy-java/` без змін умісту.
+- [X] T002 Скопіювати статичні ресурси `src/main/resources/public/` із незмінного `legacy-java/` до `public/index.html`, `public/script.js` і `public/style.css`.
+- [X] T003 Створити Node.js-проєкт із `package.json`, TypeScript, Express, better-sqlite3, Vitest, Supertest і npm-сценаріїми в корені проєкту.
+- [X] T004 Налаштувати суворий TypeScript у `tsconfig.json` і конфігурацію компіляції для Node.js.
+- [X] T005 Налаштувати Vitest і Supertest у `vitest.config.ts` та сценарії `test`, `test:http` і `test:integration` у `package.json`.
+- [X] T006 Створити базову структуру каталогів `src/domain/`, `src/controller/`, `src/view/`, `src/persistence/`, `src/infrastructure/`, `src/app/`, `tests/unit/`, `tests/integration/`, `tests/http/` і `public/`.
+- [X] T007 Налаштувати команди `typecheck`, `dev` і `start` у `package.json` для суворої перевірки та запуску локального застосунку.
 
 ---
 
@@ -34,18 +34,18 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T008 Створити предметну сутність `Visit` з валідними `visitId` і `visitDate` в `src/domain/Visit.ts`.
-- [ ] T009 Створити предметну сутність `Membership` з активним і неактивним станами в `src/domain/Membership.ts`.
-- [ ] T010 Створити контракт збереження відвідувань `VisitPersistenceService` у `src/persistence/VisitPersistenceService.ts`.
-- [ ] T011 Створити реалізацію SQLite-сховища `SqliteVisitPersistenceService` у `src/persistence/SqliteVisitPersistenceService.ts`.
-- [ ] T012 Реалізувати окреме визначення шляху тимчасової SQLite-бази для тестів і постійного шляху ручного запуску в `src/persistence/SqliteVisitPersistenceService.ts`.
-- [ ] T013 Створити предметну модель контролю активності `AccessControlSystem` у `src/domain/AccessControlSystem.ts`.
-- [ ] T014 Створити інтерфейс вебсервера `WebServer` у `src/infrastructure/WebServer.ts`.
-- [ ] T015 Створити реалізацію Express-сервера `ExpressWebServer` у `src/infrastructure/ExpressWebServer.ts`.
-- [ ] T016 Створити точку ручної композиції залежностей у `src/app/composition.ts`.
-- [ ] T017 Створити точку запуску сервера у `src/server.ts`.
-- [ ] T018 Створити спільні результати предметних операцій і HTTP-незалежні відмови у `src/domain/OperationResult.ts`.
-- [ ] T019 Налаштувати автоматичне створення локальної SQLite-бази та порожньої таблиці під час першого запуску в `src/persistence/SqliteVisitPersistenceService.ts`.
+- [X] T008 Створити предметну сутність `Visit` з валідними `visitId` і `visitDate` в `src/domain/Visit.ts`.
+- [X] T009 Створити предметну сутність `Membership` з активним і неактивним станами в `src/domain/Membership.ts`.
+- [X] T010 Створити контракт збереження відвідувань `VisitPersistenceService` у `src/persistence/VisitPersistenceService.ts`.
+- [X] T011 Створити реалізацію SQLite-сховища `SqliteVisitPersistenceService` у `src/persistence/SqliteVisitPersistenceService.ts`.
+- [X] T012 Реалізувати окреме визначення шляху тимчасової SQLite-бази для тестів і постійного шляху ручного запуску в `src/persistence/SqliteVisitPersistenceService.ts`.
+- [X] T013 Створити предметну модель контролю активності `AccessControlSystem` у `src/domain/AccessControlSystem.ts`.
+- [X] T014 Створити інтерфейс вебсервера `WebServer` у `src/infrastructure/WebServer.ts`.
+- [X] T015 Створити реалізацію Express-сервера `ExpressWebServer` у `src/infrastructure/ExpressWebServer.ts`.
+- [X] T016 Створити точку ручної композиції залежностей у `src/app/composition.ts`.
+- [X] T017 Створити точку запуску сервера у `src/server.ts`.
+- [X] T018 Створити спільні результати предметних операцій і HTTP-незалежні відмови у `src/domain/OperationResult.ts`.
+- [X] T019 Налаштувати автоматичне створення локальної SQLite-бази та порожньої таблиці під час першого запуску в `src/persistence/SqliteVisitPersistenceService.ts`.
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel.
 
@@ -59,22 +59,22 @@
 
 ### Tests for User Story 1
 
-- [ ] T020 [P] [US1] Додати unit-тести сутності `Visit` і некоректних атрибутів у `tests/unit/Visit.test.ts`.
-- [ ] T021 [P] [US1] Додати інтеграційні тести CRUD ізольованого SQLite-сховища у `tests/integration/SqliteVisitPersistenceService.test.ts`.
-- [ ] T022 [P] [US1] Додати HTTP-тести порожнього й непорожнього `GET /api/sportsclub` у `tests/http/sportsclubGet.test.ts`.
-- [ ] T023 [P] [US1] Додати HTTP-тести успішних `POST`, `PUT` і `DELETE` у `tests/http/sportsclubCrud.test.ts`.
+- [X] T020 [P] [US1] Додати unit-тести сутності `Visit` і некоректних атрибутів у `tests/unit/Visit.test.ts`.
+- [X] T021 [P] [US1] Додати інтеграційні тести CRUD ізольованого SQLite-сховища у `tests/integration/SqliteVisitPersistenceService.test.ts`.
+- [X] T022 [P] [US1] Додати HTTP-тести порожнього й непорожнього `GET /api/sportsclub` у `tests/http/sportsclubGet.test.ts`.
+- [X] T023 [P] [US1] Додати HTTP-тести успішних `POST`, `PUT` і `DELETE` у `tests/http/sportsclubCrud.test.ts`.
 
 ### Implementation for User Story 1
 
-- [ ] T024 [P] [US1] Реалізувати предметні правила читання та CRUD для відвідувань у `src/domain/VisitService.ts`.
-- [ ] T025 [P] [US1] Реалізувати контролер сценаріїв перегляду й зміни відвідувань у `src/controller/sportsclubController.ts`.
-- [ ] T026 [P] [US1] Реалізувати перетворення предметних результатів у HTTP-коди й JSON-відповіді у `src/view/sportsclubWebView.ts`.
-- [ ] T027 [US1] Реєструвати маршрути `GET /api/sportsclub`, `POST /api/sportsclub`, `PUT /api/sportsclub/{id}` і `DELETE /api/sportsclub/{id}` у `src/infrastructure/ExpressWebServer.ts`.
-- [ ] T028 [US1] Зв'язати вид, контролер, предметну модель і persistence-сервіс у `src/app/composition.ts`.
-- [ ] T029 [US1] Перенести локальну вебсторінку перегляду, створення, виправлення та видалення до `public/index.html`.
-- [ ] T030 [P] [US1] Перенести сценарій надсилання HTTP-запитів і повторного читання таблиці до `public/script.js`.
-- [ ] T031 [P] [US1] Перенести оформлення локального вебінтерфейсу до `public/style.css`.
-- [ ] T032 [US1] Забезпечити перечитування даних після кожної зміни через актуальний persistencе-сервіс у `src/controller/sportsclubController.ts`.
+- [X] T024 [P] [US1] Реалізувати предметні правила читання та CRUD для відвідувань у `src/domain/VisitService.ts`.
+- [X] T025 [P] [US1] Реалізувати контролер сценаріїв перегляду й зміни відвідувань у `src/controller/sportsclubController.ts`.
+- [X] T026 [P] [US1] Реалізувати перетворення предметних результатів у HTTP-коди й JSON-відповіді у `src/view/sportsclubWebView.ts`.
+- [X] T027 [US1] Реєструвати маршрути `GET /api/sportsclub`, `POST /api/sportsclub`, `PUT /api/sportsclub/{id}` і `DELETE /api/sportsclub/{id}` у `src/infrastructure/ExpressWebServer.ts`.
+- [X] T028 [US1] Зв'язати вид, контролер, предметну модель і persistence-сервіс у `src/app/composition.ts`.
+- [X] T029 [US1] Перенести локальну вебсторінку перегляду, створення, виправлення та видалення до `public/index.html`.
+- [X] T030 [P] [US1] Перенести сценарій надсилання HTTP-запитів і повторного читання таблиці до `public/script.js`.
+- [X] T031 [P] [US1] Перенести оформлення локального вебінтерфейсу до `public/style.css`.
+- [X] T032 [US1] Забезпечити перечитування даних після кожної зміни через актуальний persistencе-сервіс у `src/controller/sportsclubController.ts`.
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently.
 
@@ -88,20 +88,20 @@
 
 ### Tests for User Story 2
 
-- [ ] T033 [P] [US2] Додати unit-тести порожніх і некоректних `visitId`/`visitDate`, дублікату та невідомого запису у `tests/unit/Visit.test.ts`.
-- [ ] T034 [P] [US2] Додати unit-тести активного, замороженого й завершеного `Membership` у `tests/unit/Membership.test.ts`.
-- [ ] T035 [P] [US2] Додати HTTP-тести відмов `400`, `404` і `409` для трьох операцій зміни у `tests/http/sportsclubErrors.test.ts`.
-- [ ] T036 [P] [US2] Додати інтеграційні перевірки відсутності часткового оновлення БД після відмови у `tests/integration/SqliteVisitPersistenceService.test.ts`.
+- [X] T033 [P] [US2] Додати unit-тести порожніх і некоректних `visitId`/`visitDate`, дублікату та невідомого запису у `tests/unit/Visit.test.ts`.
+- [X] T034 [P] [US2] Додати unit-тести активного, замороженого й завершеного `Membership` у `tests/unit/Membership.test.ts`.
+- [X] T035 [P] [US2] Додати HTTP-тести відмов `400`, `404` і `409` для трьох операцій зміни у `tests/http/sportsclubErrors.test.ts`.
+- [X] T036 [P] [US2] Додати інтеграційні перевірки відсутності часткового оновлення БД після відмови у `tests/integration/SqliteVisitPersistenceService.test.ts`.
 
 ### Implementation for User Story 2
 
-- [ ] T037 [US2] Реалізувати перевірку обов'язкових і валідних атрибутів `Visit` у `src/domain/Visit.ts`.
-- [ ] T038 [US2] Реалізувати предметну перевірку унікальності `visitId` у `src/domain/VisitService.ts`.
-- [ ] T039 [US2] Реалізувати перевірку наявності запису перед виправленням і видаленням у `src/domain/VisitService.ts`.
-- [ ] T040 [US2] Реалізувати перевірку активності `Membership` перед усіма операціями зміни у `src/domain/AccessControlSystem.ts`.
-- [ ] T041 [US2] Реалізувати предметні відмови для некоректних даних, дублікату, невідомого запису й неактивного абонемента у `src/domain/OperationResult.ts`.
-- [ ] T042 [US2] Перетворити предметні відмови на узгоджені відповіді `400`, `404` і `409` у `src/view/sportsclubWebView.ts`.
-- [ ] T043 [US2] Забезпечити atomicity перевірки та збереження змін у `src/persistence/SqliteVisitPersistenceService.ts`.
+- [X] T037 [US2] Реалізувати перевірку обов'язкових і валідних атрибутів `Visit` у `src/domain/Visit.ts`.
+- [X] T038 [US2] Реалізувати предметну перевірку унікальності `visitId` у `src/domain/VisitService.ts`.
+- [X] T039 [US2] Реалізувати перевірку наявності запису перед виправленням і видаленням у `src/domain/VisitService.ts`.
+- [X] T040 [US2] Реалізувати перевірку активності `Membership` перед усіма операціями зміни у `src/domain/AccessControlSystem.ts`.
+- [X] T041 [US2] Реалізувати предметні відмови для некоректних даних, дублікату, невідомого запису й неактивного абонемента у `src/domain/OperationResult.ts`.
+- [X] T042 [US2] Перетворити предметні відмови на узгоджені відповіді `400`, `404` і `409` у `src/view/sportsclubWebView.ts`.
+- [X] T043 [US2] Забезпечити atomicity перевірки та збереження змін у `src/persistence/SqliteVisitPersistenceService.ts`.
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently.
 
@@ -115,21 +115,21 @@
 
 ### Tests for User Story 3
 
-- [ ] T044 [P] [US3] Додати unit-тести предметних модулів `ClubParticipant`, `ClubMember`, `Instructor`, `Administrator`, `TrainingSession` і `Hall` у `tests/unit/DomainMigration.test.ts`.
-- [ ] T045 [P] [US3] Додати unit-тести контракту розкладу `IClassSchedule` і доступу `AccessControlSystem` у `tests/unit/DomainContracts.test.ts`.
-- [ ] T046 [P] [US3] Додати перевірку повної поведінки JSON-маршрутів проти канонічних fixture-файлів у `tests/http/migrationParity.test.ts` і `tests/fixtures/java-parity/`.
-- [ ] T047 [P] [US3] Додати перевірку незмінності ідентифікатора та стану БД після перезапуску у `tests/integration/migrationParity.test.ts`.
+- [X] T044 [P] [US3] Додати unit-тести предметних модулів `ClubParticipant`, `ClubMember`, `Instructor`, `Administrator`, `TrainingSession` і `Hall` у `tests/unit/DomainMigration.test.ts`.
+- [X] T045 [P] [US3] Додати unit-тести контракту розкладу `IClassSchedule` і доступу `AccessControlSystem` у `tests/unit/DomainContracts.test.ts`.
+- [X] T046 [P] [US3] Додати перевірку повної поведінки JSON-маршрутів проти канонічних fixture-файлів у `tests/http/migrationParity.test.ts` і `tests/fixtures/java-parity/`.
+- [X] T047 [P] [US3] Додати перевірку незмінності ідентифікатора та стану БД після перезапуску у `tests/integration/migrationParity.test.ts`.
 
 ### Implementation for User Story 3
 
-- [ ] T048 [P] [US3] Перенести предметну модель `ClubParticipant` і похідні ролі до `src/domain/ClubParticipant.ts`.
-- [ ] T049 [P] [US3] Перенести предметну модель `ClubMember` до `src/domain/ClubMember.ts`.
-- [ ] T050 [P] [US3] Перенести предметну модель `Instructor` і створення валідного заняття до `src/domain/Instructor.ts`.
-- [ ] T051 [P] [US3] Перенести предметну модель `Administrator` до `src/domain/Administrator.ts`.
-- [ ] T052 [P] [US3] Створити TypeScript-контракт `IClassSchedule` у `src/domain/IClassSchedule.ts`.
-- [ ] T053 [P] [US3] Перенести предметні моделі `TrainingSession` і `Hall` до `src/domain/TrainingSession.ts` і `src/domain/Hall.ts`.
-- [ ] T054 [US3] Переконатися, що `legacy-java/` не змінюється майбутніми змінами та містить вихідні `src/` і `pom.xml`.
-- [ ] T055 [US3] Перевірити ручним порівнянням HTTP-коди, JSON-відповіді та стан БД TypeScript-сценаріїв із канонічними fixture-файлами в `tests/fixtures/java-parity/` і сценаріями в `specs/005-typescript-migration/quickstart.md`.
+- [X] T048 [P] [US3] Перенести предметну модель `ClubParticipant` і похідні ролі до `src/domain/ClubParticipant.ts`.
+- [X] T049 [P] [US3] Перенести предметну модель `ClubMember` до `src/domain/ClubMember.ts`.
+- [X] T050 [P] [US3] Перенести предметну модель `Instructor` і створення валідного заняття до `src/domain/Instructor.ts`.
+- [X] T051 [P] [US3] Перенести предметну модель `Administrator` до `src/domain/Administrator.ts`.
+- [X] T052 [P] [US3] Створити TypeScript-контракт `IClassSchedule` у `src/domain/IClassSchedule.ts`.
+- [X] T053 [P] [US3] Перенести предметні моделі `TrainingSession` і `Hall` до `src/domain/TrainingSession.ts` і `src/domain/Hall.ts`.
+- [X] T054 [US3] Переконатися, що `legacy-java/` не змінюється майбутніми змінами та містить вихідні `src/` і `pom.xml`.
+- [X] T055 [US3] Перевірити ручним порівнянням HTTP-коди, JSON-відповіді та стан БД TypeScript-сценаріїв із канонічними fixture-файлами в `tests/fixtures/java-parity/` і сценаріями в `specs/005-typescript-migration/quickstart.md`.
 
 **Checkpoint**: All user stories should now be independently functional.
 
@@ -139,22 +139,22 @@
 
 **Purpose**: Improvements that affect multiple user stories.
 
-- [ ] T056 Провести сувору перевірку типів усіх TypeScript-файлів через `npm.cmd run typecheck`.
-- [ ] T057 Запустити повний набор Vitest-тестів через `npm.cmd test`, `npm.cmd run test:http` і `npm.cmd run test:integration`.
-- [ ] T058 Запустити локальний застосунок через `npm.cmd run dev` на порту 8080 і перевірити стартову сторінку.
-- [ ] T059 Перевірити збереження даних після перезапуску сервера та ізоляцію тимчасових тестових SQLite-баз.
-- [ ] T060 Перевірити відповідність усіх англійських імен і українських пояснень вимогам конституції та оновити супровідну документацію в `README.md`.
-- [ ] T061 Перевірити, що SQL знаходиться лише в `src/persistence/`, а Express-залежність — лише в `src/infrastructure/ExpressWebServer.ts`.
-- [ ] T062 Перевірити канонічний набір предметних класів і маршрутів проти таблиці відповідності в `specs/005-typescript-migration/spec.md`.
-- [ ] T063 Виконати перевірки успіху та відмов із `specs/005-typescript-migration/quickstart.md` проти локального запуска і виміряти час перегляду або створення у мілісекундах; автоматично відхиляти сценарій при значенні 120 000 мс або більше.
-- [ ] T064 Створити канонічні JSON-fixtures у `tests/fixtures/java-parity/`, де кожен сценарій містить назву, метод, маршрут, початковий стан БД, тіло запиту, очікуваний HTTP-код, очікуване JSON-тіло та кінцевий стан БД.
-- [ ] T065 Створити Vitest-завантажувач цих JSON-fixtures у `tests/integration/javaParityFixtures.test.ts`, який порівнює код HTTP, JSON-тело і стан SQLite з очікуваними даними.
-- [ ] T066 Актуалізувати діаграму класів за новим TypeScript-кодом у `docs/class.mmd`.
-- [ ] T067 Актуалізувати діаграму послідовностей за новими MVC-маршрутами й операціями SQLite у `docs/sequence.mmd`.
-- [ ] T068 Створити Mermaid-діаграму станів сутностей і життєвих циклів відвідувань у `docs/state.mmd`.
-- [ ] T069 Актуалізувати компонентну діаграму TypeScript-застосунку й Express/MVC/persistence-меж у `docs/component.puml`.
-- [ ] T070 Створити CRC-таблицю «клас — обов'язки — співвиконавці» для нових TypeScript-класів і модулів у `docs/crc.md`.
-- [ ] T071 Звірити `docs/class.mmd`, `docs/sequence.mmd`, `docs/state.mmd`, `docs/component.puml` і `docs/crc.md` із фактичними класами, маршрутами, станами та залежностями нового коду.
+- [X] T056 Провести сувору перевірку типів усіх TypeScript-файлів через `npm.cmd run typecheck`.
+- [X] T057 Запустити повний набор Vitest-тестів через `npm.cmd test`, `npm.cmd run test:http` і `npm.cmd run test:integration`.
+- [X] T058 Запустити локальний застосунок через `npm.cmd run dev` на порту 8080 і перевірити стартову сторінку.
+- [X] T059 Перевірити збереження даних після перезапуску сервера та ізоляцію тимчасових тестових SQLite-баз.
+- [X] T060 Перевірити відповідність усіх англійських імен і українських пояснень вимогам конституції та оновити супровідну документацію в `README.md`.
+- [X] T061 Перевірити, що SQL знаходиться лише в `src/persistence/`, а Express-залежність — лише в `src/infrastructure/ExpressWebServer.ts`.
+- [X] T062 Перевірити канонічний набір предметних класів і маршрутів проти таблиці відповідності в `specs/005-typescript-migration/spec.md`.
+- [X] T063 Виконати перевірки успіху та відмов із `specs/005-typescript-migration/quickstart.md` проти локального запуска і виміряти час перегляду або створення у мілісекундах; автоматично відхиляти сценарій при значенні 120 000 мс або більше.
+- [X] T064 Створити канонічні JSON-fixtures у `tests/fixtures/java-parity/`, де кожен сценарій містить назву, метод, маршрут, початковий стан БД, тіло запиту, очікуваний HTTP-код, очікуване JSON-тіло та кінцевий стан БД.
+- [X] T065 Створити Vitest-завантажувач цих JSON-fixtures у `tests/integration/javaParityFixtures.test.ts`, який порівнює код HTTP, JSON-тело і стан SQLite з очікуваними даними.
+- [X] T066 Актуалізувати діаграму класів за новим TypeScript-кодом у `docs/class.mmd`.
+- [X] T067 Актуалізувати діаграму послідовностей за новими MVC-маршрутами й операціями SQLite у `docs/sequence.mmd`.
+- [X] T068 Створити Mermaid-діаграму станів сутностей і життєвих циклів відвідувань у `docs/state.mmd`.
+- [X] T069 Актуалізувати компонентну діаграму TypeScript-застосунку й Express/MVC/persistence-меж у `docs/component.puml`.
+- [X] T070 Створити CRC-таблицю «клас — обов'язки — співвиконавці» для нових TypeScript-класів і модулів у `docs/crc.md`.
+- [X] T071 Звірити `docs/class.mmd`, `docs/sequence.mmd`, `docs/state.mmd`, `docs/component.puml` і `docs/crc.md` із фактичними класами, маршрутами, станами та залежностями нового коду.
 
 ---
 
