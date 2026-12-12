@@ -1,0 +1,75 @@
+openapi: 3.1.0
+info:
+  title: Sports Club Visit API
+  version: 1.0.0
+paths:
+  /api/sportsclub:
+    get:
+      summary: Отримати всі відвідування
+      responses:
+        "200":
+          description: Список відвідувань
+    post:
+      summary: Додати відвідування
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [visitId, visitDate]
+              properties:
+                visitId:
+                  type: string
+                visitDate:
+                  type: string
+      responses:
+        "201":
+          description: Відвідування створено
+        "400":
+          description: Некоректні дані
+        "409":
+          description: Дублікат або неактивний Membership
+  /api/sportsclub/{id}:
+    put:
+      summary: Виправити дату відвідування
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [visitDate]
+              properties:
+                visitDate:
+                  type: string
+      responses:
+        "200":
+          description: Відвідування оновлено
+        "400":
+          description: Некоректні дані
+        "404":
+          description: Відвідування не знайдено
+        "409":
+          description: Неактивний Membership
+    delete:
+      summary: Видалити відвідування
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Відвідування видалено
+        "404":
+          description: Відвідування не знайдено
+        "409":
+          description: Неактивний Membership
