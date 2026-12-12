@@ -251,3 +251,9 @@ Task: "T023 [P] [US1] Додати HTTP-тести POST, PUT і DELETE у tests/
 - [X] T072 Реалізувати канонічне бронювання заняття та методи розкладу в `src/domain/ClubMember.ts` і `src/domain/IClassSchedule.ts` per US3/FR-001 (partial)
 - [X] T073 Реалізувати резервування місць та реєстрацію заповненості залу в `src/domain/TrainingSession.ts` і `src/domain/Hall.ts` per таблиця відповідності/FR-001 (partial)
 - [X] T074 Створити відсутній unit-тест IClassSchedule і AccessControlSystem у `tests/unit/DomainContracts.test.ts` per SC-001/T045 (partial)
+
+---
+
+## Phase 8: Convergence
+
+- [X] T075 Актуалізувати шлях локальної SQLite-бази на `data/sportsclub.sqlite` у `docs/component.puml` per plan: Storage/T069/T071 (partial)

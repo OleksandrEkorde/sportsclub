@@ -30,7 +30,7 @@ package "infrastructure" {
 }
 
 node "Express localhost:8080" as Server
-database "SQLite sportsclub.sqlite" as Database
+database "SQLite data/sportsclub.sqlite" as Database
 
 User --> WebPage
 WebPage --> Server
