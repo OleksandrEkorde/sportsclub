@@ -1,0 +1,44 @@
+@startuml
+skinparam componentStyle rectangle
+
+actor "Користувач" as User
+
+package view {
+  component "Вебсторінка\nindex.html, script.js, style.css" as WebPage
+  interface "sportsclubWebView" as WebView
+}
+
+package controller {
+  component "sportsclubController" as Controller
+}
+
+package model {
+  component "Membership" as Membership
+  component "Visit" as Visit
+  interface "VisitPersistenceService" as Persistence
+}
+
+package infrastructure {
+  interface "WebServer" as WebServer
+  component "JavalinWebServer" as Javalin
+  component "SqliteVisitPersistenceService" as Sqlite
+  component "PersistenceModule" as Guice
+}
+
+node "Javalin вебсервер\nlocalhost:8080" as Server
+database "SQLite\n target/sportsclub.db" as Database
+
+User --> WebPage
+WebPage --> Server
+Server --> Javalin
+Javalin --> Controller
+Controller --> Membership
+Controller --> WebView
+Membership --> Persistence
+Membership --> Visit
+Persistence <|.. Sqlite
+Sqlite --> Database
+WebServer <|.. Javalin
+Guice --> Persistence
+Guice --> WebServer
+@enduml

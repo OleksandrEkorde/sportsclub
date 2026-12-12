@@ -1,173 +1,70 @@
 classDiagram
 direction TB
 
-class ClubParticipant {
-  <<abstract>>
-  +ClubParticipant(participantId, name)
-  +String participantId
-  +String name
-  +getParticipantId() String
-  +getName() String
-  +getRole()* String
+namespace model {
+  class Membership {
+    -VisitPersistenceService visitPersistenceService
+    +readVisits() OperationResult
+    +addVisit(visit) OperationResult
+    +updateVisit(id, date) OperationResult
+    +deleteVisit(id) OperationResult
+  }
+  class Visit {
+    +String visitId
+    -LocalDate visitDate
+  }
+  class VisitPersistenceService {
+    <<interface>>
+    +save(visit)
+    +findAll()
+    +findById(id)
+    +update(id, visit)
+    +delete(id)
+  }
 }
 
-class ClubMember {
-  -Set<Membership> memberships
-  -Set<Visit> visits
-  -Set<String> bookedSessionIds
-  +ClubMember(name, participantId)
-  +getRole() String
-  +purchaseMembership(membership: Membership) void
-  +freezeMembership(membership: Membership) void
-  +bookSession(session: TrainingSession) boolean
-  +viewSchedule() Schedule : value
-  +updateSchedule(session: TrainingSession) void
+namespace view {
+  class sportsclubWebView {
+    +read(result) WebResponse
+    +add(result) WebResponse
+    +update(result) WebResponse
+    +delete(result) WebResponse
+  }
+  class WebPage {
+    <<static>>
+    index.html
+    script.js
+    style.css
+  }
 }
 
-class Instructor {
-  -TrainingSession lastSession
-  +Instructor(name, participantId)
-  +getRole() String
-  +createSession(session: TrainingSession) void
-  +viewSchedule() Schedule : value
-  +updateSchedule(session: TrainingSession) void
+namespace controller {
+  class sportsclubController {
+    +read() WebResponse
+    +add(id, date) WebResponse
+    +update(id, date) WebResponse
+    +delete(id) WebResponse
+  }
 }
 
-class Administrator {
-  -TrainingSession viewedSession
-  +Administrator(name, participantId)
-  +getRole() String
-  +viewHallOccupancy(hall: Hall) OccupancyReport
-  +viewSchedule() Schedule : value
-  +updateSchedule(session: TrainingSession) void
+namespace infrastructure {
+  class WebServer {
+    <<interface>>
+    +start(controller, port)
+  }
+  class JavalinWebServer
+  class SqliteVisitPersistenceService
+  class PersistenceModule
+  class SportsClubDemo
 }
 
-class IClassSchedule {
-  <<interface>>
-  +viewSchedule() Schedule : value
-  +updateSchedule(session: TrainingSession) void
-}
-
-class Membership {
-  +Membership(membershipId, startDate, endDate, accessControlSystem)
-  +@Inject Membership(visitPersistenceService: VisitPersistenceService)
-  -String membershipId
-  -final VisitPersistenceService visitPersistenceService
-  -LocalDate startDate
-  -LocalDate endDate
-  -String state
-  -LocalDate frozenUntil
-  -AccessControlSystem accessControlSystem
-  +freeze(startDate: LocalDate, endDate: LocalDate) void
-  +freeze(days: int) void
-  +reactivate() void
-  +cancel() void
-  +expire() void
-  +activate() boolean
-  +isActive() boolean
-  +getMembershipId() String
-  +getState() String
-  +getStartDate() LocalDate
-  +getEndDate() LocalDate
-  +getAccessControlSystem() AccessControlSystem
-  +final validate() boolean
-}
-
-class VisitPersistenceService {
-  <<interface>>
-  +save(visit: Visit) void
-  +findAll() List~Visit~
-}
-
-class SqliteVisitPersistenceService {
-  +save(visit: Visit) void
-  +findAll() List~Visit~
-}
-
-class PersistenceModule {
-  <<Guice AbstractModule>>
-  +configure() void
-}
-
-class SportsClubDemo {
-  +main(args: String[]) void
-  +createMembership(injector: Injector, membershipId: String, startDate: LocalDate, endDate: LocalDate, accessControl: AccessControlSystem) Membership
-}
-
-class Injector {
-  <<external>>
-  +getInstance(type: Class) T
-}
-
-class Visit {
-  +String visitId
-  -LocalDate visitDate
-  +Visit(visitId, visitDate, session, member)
-}
-
-class AccessControlSystem {
-  +AccessControlSystem()
-  +checkAccess(member: ClubMember, membership: Membership) boolean
-  +grantAccess(visit: Visit) boolean
-}
-
-class TrainingSession {
-  +TrainingSession(sessionId, startTime, endTime, capacity, hall)
-  +String sessionId
-  -LocalDateTime startTime
-  -LocalDateTime endTime
-  +int capacity
-  +Hall hall
-  -int reservedSeats
-  +reserveSeatIfAvailable() boolean
-  +getAvailableSeats() int
-  +validate() boolean
-}
-
-class Hall {
-  +Hall(hallId, name, maxCapacity)
-  +String hallId
-  +String name
-  +int maxCapacity
-  -int occupancy
-  -List<TrainingSession> sessions
-  +getOccupancy() int
-  +getAvailableSeats() int
-  +registerOccupancy(seats: int) void
-  +addSession(session: TrainingSession) void
-  +getSessions() List
-  +isWithinOpeningHours(startTime: LocalDateTime, endTime: LocalDateTime) boolean
-}
-
-ClubParticipant <|-- ClubMember
-ClubParticipant <|-- Instructor
-ClubParticipant <|-- Administrator
-IClassSchedule <|.. ClubMember
-IClassSchedule <|.. Instructor
-IClassSchedule <|.. Administrator
-
-ClubMember "1" --> "0..*" Membership : має
-ClubMember "1" --> "0..*" Visit : створює
-ClubMember --> TrainingSession : бронює
-Instructor --> TrainingSession : створює
-Administrator --> Hall : перевіряє
-Administrator --> TrainingSession : переглядає розклад
-TrainingSession --> Hall : проводиться у
-TrainingSession "1" o-- "0..*" Visit : реєструє участь
-Membership "1" o-- "0..*" Visit : фіксує відвідування
-Membership ..> AccessControlSystem : перевіряє право доступу
-AccessControlSystem --> ClubMember : перевіряє
-AccessControlSystem --> Membership : перевіряє
-AccessControlSystem --> Visit : надає доступ
+Membership --> Visit
+Membership --> VisitPersistenceService
 VisitPersistenceService <|.. SqliteVisitPersistenceService
-PersistenceModule --> VisitPersistenceService : прив'язує
-PersistenceModule --> SqliteVisitPersistenceService : реалізує
-Membership --> VisitPersistenceService : Constructor Injection
-SportsClubDemo --> Injector : створює контейнер і отримує Membership
-Injector --> Membership : створює
-
-note for Membership "validate() — фінальний метод; freeze() перевантажено"
-note for ClubParticipant "getRole() — абстрактний метод, перевизначений у ClubMember, Instructor, Administrator"
-note for TrainingSession "reserveSeatIfAvailable() атомарно резервує місце; конкурентно успішним може бути лише одне бронювання"
-note for IClassSchedule "Schedule - тип значення результату, не окремий клас предметної області"
-note for Administrator "OccupancyReport - тип значення результату, не окремий клас предметної області"
+PersistenceModule --> VisitPersistenceService
+PersistenceModule --> WebServer
+WebServer <|.. JavalinWebServer
+sportsclubController --> Membership
+sportsclubController --> sportsclubWebView
+JavalinWebServer --> sportsclubController
+WebPage --> JavalinWebServer

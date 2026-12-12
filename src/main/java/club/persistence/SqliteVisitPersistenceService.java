@@ -67,6 +67,64 @@ public class SqliteVisitPersistenceService implements VisitPersistenceService {
         }
     }
 
+    @Override
+    public Visit findById(String visitId) {
+        try {
+            initializeDatabase();
+            try (Connection connection = openConnection();
+                 PreparedStatement statement = connection.prepareStatement(
+                         "SELECT visitId, visitDate FROM visits WHERE visitId = ?")) {
+                statement.setString(1, visitId);
+                try (ResultSet resultSet = statement.executeQuery()) {
+                    if (!resultSet.next()) {
+                        return null;
+                    }
+                    return new Visit(
+                            resultSet.getString("visitId"),
+                            LocalDate.parse(resultSet.getString("visitDate")),
+                            null,
+                            null);
+                }
+            }
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Не вдалося знайти Visit у SQLite-файл " + databasePath, exception);
+        }
+    }
+
+    @Override
+    public boolean update(String visitId, Visit visit) {
+        try {
+            initializeDatabase();
+            try (Connection connection = openConnection();
+                 PreparedStatement statement = connection.prepareStatement(
+                         "UPDATE visits SET visitDate = ? WHERE visitId = ?")) {
+                statement.setString(1, visit.getVisitDate().toString());
+                statement.setString(2, visitId);
+                return statement.executeUpdate() > 0;
+            }
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Не вдалося виправити Visit у SQLite-файл " + databasePath, exception);
+        }
+    }
+
+    @Override
+    public boolean delete(String visitId) {
+        try {
+            initializeDatabase();
+            try (Connection connection = openConnection();
+                 PreparedStatement statement = connection.prepareStatement(
+                         "DELETE FROM visits WHERE visitId = ?")) {
+                statement.setString(1, visitId);
+                return statement.executeUpdate() > 0;
+            }
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Не вдалося видалити Visit із SQLite-файлу " + databasePath, exception);
+        }
+    }
+
     private void initializeDatabase() throws Exception {
         Files.createDirectories(databasePath.getParent());
         try (Connection connection = openConnection();

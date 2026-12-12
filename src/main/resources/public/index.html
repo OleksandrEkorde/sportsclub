@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Відвідування спортивного клубу</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="container">
+    <h1>Відвідування спортивного клубу</h1>
+
+    <section aria-labelledby="visits-heading">
+        <h2 id="visits-heading">Список відвідувань</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>visitId</th>
+                <th>visitDate</th>
+                <th>Дії</th>
+            </tr>
+            </thead>
+            <tbody id="visits-body"></tbody>
+        </table>
+        <p id="empty-state" class="empty-state" hidden>Немає збережених відвідувань.</p>
+    </section>
+
+    <section aria-labelledby="form-heading">
+        <h2 id="form-heading">Додати або виправити відвідування</h2>
+        <form id="visit-form">
+            <input type="hidden" id="mode" value="add">
+            <label for="visit-id">visitId</label>
+            <input id="visit-id" name="visitId" type="text" required>
+
+            <label for="visit-date">visitDate</label>
+            <input id="visit-date" name="visitDate" type="date" required>
+
+            <div class="form-actions">
+                <button id="submit-button" type="submit" class="button-primary">Додати</button>
+                <button id="cancel-button" type="button" class="button-secondary" hidden>Скасувати</button>
+            </div>
+        </form>
+    </section>
+
+    <p id="server-message" class="server-message" aria-live="polite"></p>
+</main>
+<script src="/script.js"></script>
+</body>
+</html>

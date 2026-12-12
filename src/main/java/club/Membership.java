@@ -3,6 +3,8 @@ package club;
 import club.persistence.VisitPersistenceService;
 import jakarta.inject.Inject;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Membership {
     private String membershipId;
@@ -12,6 +14,28 @@ public class Membership {
     private LocalDate frozenUntil;
     private AccessControlSystem accessControlSystem;
     private final VisitPersistenceService visitPersistenceService;
+    private final List<Visit> visits = new ArrayList<>();
+
+    public enum OperationFailure {
+        NONE,
+        INVALID_DATA,
+        NOT_FOUND,
+        CHANGE_FORBIDDEN
+    }
+
+    public record OperationResult(
+            boolean success,
+            String message,
+            OperationFailure failure,
+            List<Visit> visits) {
+        public static OperationResult success(String message, List<Visit> visits) {
+            return new OperationResult(true, message, OperationFailure.NONE, visits);
+        }
+
+        public static OperationResult failure(OperationFailure failure, String message) {
+            return new OperationResult(false, message, failure, List.of());
+        }
+    }
 
     @Inject
     public Membership(VisitPersistenceService visitPersistenceService) {
@@ -54,6 +78,106 @@ public class Membership {
             return;
         }
         visitPersistenceService.save(visit);
+        synchronizeVisits();
+    }
+
+    public OperationResult readVisits() {
+        synchronizeVisits();
+        return OperationResult.success("Дані прочитано.", List.copyOf(visits));
+    }
+
+    public OperationResult addVisit(Visit visit) {
+        if (!isActive()) {
+            return OperationResult.failure(
+                    OperationFailure.CHANGE_FORBIDDEN,
+                    "Зміну відвідувань заборонено: абонемент не активний.");
+        }
+        if (visit == null || visit.getVisitId() == null
+                || visit.getVisitId().isBlank()
+                || visit.getVisitDate() == null) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitId і visitDate є обов'язковими.");
+        }
+        if (visitPersistenceService == null) {
+            return OperationResult.failure(
+                    OperationFailure.CHANGE_FORBIDDEN,
+                    "Зміну відвідувань тимчасово заборонено.");
+        }
+        if (visitPersistenceService.findById(visit.getVisitId()) != null) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitId не може повторюватися.");
+        }
+        try {
+            visitPersistenceService.save(visit);
+            synchronizeVisits();
+            return OperationResult.success("Відвідування успішно додано.", List.copyOf(visits));
+        } catch (RuntimeException exception) {
+            return OperationResult.failure(
+                    OperationFailure.CHANGE_FORBIDDEN,
+                    "Зміну відвідувань тимчасово заборонено.");
+        }
+    }
+
+    public OperationResult updateVisit(String visitId, LocalDate visitDate) {
+        if (!isActive()) {
+            return OperationResult.failure(
+                    OperationFailure.CHANGE_FORBIDDEN,
+                    "Зміну відвідувань заборонено: абонемент не активний.");
+        }
+        if (visitId == null || visitId.isBlank() || visitDate == null) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitId і visitDate є обов'язковими.");
+        }
+        if (visitPersistenceService == null
+                || visitPersistenceService.findById(visitId) == null) {
+            return OperationResult.failure(
+                    OperationFailure.NOT_FOUND,
+                    "Об'єкт не знайдено.");
+        }
+        Visit updated = new Visit(visitId, visitDate, null, null);
+        if (!visitPersistenceService.update(visitId, updated)) {
+            return OperationResult.failure(
+                    OperationFailure.NOT_FOUND,
+                    "Об'єкт не знайдено.");
+        }
+        synchronizeVisits();
+        return OperationResult.success("Відвідування успішно виправлено.", List.copyOf(visits));
+    }
+
+    public OperationResult deleteVisit(String visitId) {
+        if (!isActive()) {
+            return OperationResult.failure(
+                    OperationFailure.CHANGE_FORBIDDEN,
+                    "Зміну відвідувань заборонено: абонемент не активний.");
+        }
+        if (visitId == null || visitId.isBlank()) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitId є обов'язковим.");
+        }
+        if (visitPersistenceService == null
+                || visitPersistenceService.findById(visitId) == null) {
+            return OperationResult.failure(
+                    OperationFailure.NOT_FOUND,
+                    "Об'єкт не знайдено.");
+        }
+        if (!visitPersistenceService.delete(visitId)) {
+            return OperationResult.failure(
+                    OperationFailure.NOT_FOUND,
+                    "Об'єкт не знайдено.");
+        }
+        synchronizeVisits();
+        return OperationResult.success("Відвідування успішно видалено.", List.copyOf(visits));
+    }
+
+    private void synchronizeVisits() {
+        visits.clear();
+        if (visitPersistenceService != null) {
+            visits.addAll(visitPersistenceService.findAll());
+        }
     }
 
     public final boolean validate() {

@@ -1,118 +1,93 @@
 sequenceDiagram
 autonumber
-participant ClubParticipant
-participant ClubMember
-participant Membership
-participant AccessControlSystem
-participant TrainingSession
-participant Visit
-participant Instructor
-participant Hall
-participant Administrator
-participant IClassSchedule
-participant SportsClubDemo
-participant Guice
-participant PersistenceModule
-participant VisitPersistenceService
-participant SqliteVisitPersistenceService
-participant VisitHtmlReportGenerator
 
-Note over ClubParticipant,IClassSchedule: Лінії позначають усі типи з класної діаграми, абстрактний клас та інтерфейс не є екземплярами.
-
-rect rgb(245, 235, 255)
-  Note over Guice,VisitHtmlReportGenerator: Створення контейнера та збереження Visit
-  SportsClubDemo->>Guice: createInjector(PersistenceModule)
-  Guice->>PersistenceModule: configure()
-  PersistenceModule->>VisitPersistenceService: bind до SqliteVisitPersistenceService
-  SportsClubDemo->>Guice: getInstance(Membership)
-  Guice->>VisitPersistenceService: отримати реалізацію залежності
-  Guice->>Membership: constructor(VisitPersistenceService) з @Inject
-  Membership-->>SportsClubDemo: membership із впровадженим сервісом
+box view
+  participant WebPage
+  participant sportsclubWebView
+end
+box controller
+  participant sportsclubController
+end
+box model
+  participant Membership
+  participant VisitPersistenceService
+  participant Visit
+end
+box infrastructure
+  participant JavalinWebServer
+  participant SqliteVisitPersistenceService
+  participant SportsClubDemo
+  participant Guice
+  participant PersistenceModule
 end
 
-rect rgb(235, 245, 255)
-  Note over ClubMember,Visit: Купівля абонемента та бронювання заняття
-  ClubMember->>ClubMember: purchaseMembership(membership)
-  ClubMember->>Membership: activate()
-  Membership-->>ClubMember: state = Active
-  ClubMember->>AccessControlSystem: checkAccess(member, membership)
-  AccessControlSystem->>Membership: validate()
-  AccessControlSystem-->>ClubMember: доступ підтверджено
-  ClubMember->>ClubMember: bookSession(session)
-  ClubMember->>TrainingSession: reserveSeatIfAvailable()
-  Note over ClubMember,TrainingSession: Перевірка місткості й резервування атомарні, конкурентні запити не можуть зарезервувати одне місце двічі.
-  alt Місце зарезервовано
-    TrainingSession-->>ClubMember: reservation = true
-    ClubMember->>Visit: Visit(visitId, visitDate, session, member)
-    Visit-->>ClubMember: бронювання зафіксовано
-  else Місць немає або його вже зарезервував інший запит
-    TrainingSession-->>ClubMember: reservation = false
-    ClubMember-->>ClubMember: повідомити про відсутність місць
-  else Член клубу вже забронював це заняття
-    ClubMember-->>ClubMember: відхилити повторне бронювання без зміни місць
-  end
-end
+SportsClubDemo->>Guice: createInjector(PersistenceModule)
+Guice->>PersistenceModule: configure()
+PersistenceModule-->>Guice: прив'язки сервісів і Javalin
+SportsClubDemo->>sportsclubController: створити з Membership і WebView
+SportsClubDemo->>JavalinWebServer: start(controller, 8080)
 
-rect rgb(235, 255, 250)
-  Note over Membership,VisitHtmlReportGenerator: Збереження та читання даних
-  ClubMember->>Membership: saveVisit(visit)
+WebPage->>JavalinWebServer: GET /api/sportsclub
+JavalinWebServer->>sportsclubController: read()
+sportsclubController->>Membership: readVisits()
+Membership->>VisitPersistenceService: findAll()
+VisitPersistenceService->>SqliteVisitPersistenceService: SELECT visitId, visitDate
+SqliteVisitPersistenceService-->>VisitPersistenceService: рядки SQLite
+VisitPersistenceService-->>Membership: List<Visit>
+Membership-->>sportsclubController: OperationResult
+sportsclubController->>sportsclubWebView: read(result)
+sportsclubWebView-->>JavalinWebServer: 200 і JSON-список
+JavalinWebServer-->>WebPage: Відповідь 200
+
+WebPage->>JavalinWebServer: POST /api/sportsclub
+JavalinWebServer->>sportsclubController: add(id, date)
+sportsclubController->>Visit: створити Visit
+sportsclubController->>Membership: addVisit(visit)
+alt Дані валідні, Membership активний і id унікальний
   Membership->>VisitPersistenceService: save(visit)
-  VisitPersistenceService->>SqliteVisitPersistenceService: save(visit)
-  SqliteVisitPersistenceService->>SqliteVisitPersistenceService: INSERT visitId, visitDate у target/sportsclub.db
-  SportsClubDemo->>VisitPersistenceService: findAll()
-  VisitPersistenceService->>SqliteVisitPersistenceService: findAll()
-  SqliteVisitPersistenceService-->>VisitPersistenceService: рядки Visit
-  VisitPersistenceService-->>SportsClubDemo: List<Visit>
-  SportsClubDemo->>VisitHtmlReportGenerator: generate(visits)
-  VisitHtmlReportGenerator-->>SportsClubDemo: target/visits.html
+  VisitPersistenceService->>SqliteVisitPersistenceService: INSERT
+  SqliteVisitPersistenceService-->>VisitPersistenceService: успіх
+  Membership-->>sportsclubController: успіх
+  sportsclubController->>sportsclubWebView: add(result)
+  sportsclubWebView-->>JavalinWebServer: 201 і повідомлення
+else Дані помилкові
+  Membership-->>sportsclubController: INVALID_DATA
+  sportsclubController->>sportsclubWebView: add(result)
+  sportsclubWebView-->>JavalinWebServer: 400
+else Membership не активний
+  Membership-->>sportsclubController: CHANGE_FORBIDDEN
+  sportsclubController->>sportsclubWebView: add(result)
+  sportsclubWebView-->>JavalinWebServer: 409
 end
 
-rect rgb(240, 255, 240)
-  Note over Instructor,Hall: Перевірка даних і створення заняття
-  Instructor->>Instructor: createSession(session)
-  Instructor->>TrainingSession: validate()
-  TrainingSession->>Hall: isWithinOpeningHours(startTime, endTime)
-  Hall-->>TrainingSession: час дозволений або відхилений
-  alt Дані повні, час і місткість допустимі
-    Instructor->>IClassSchedule: updateSchedule(session)
-    IClassSchedule-->>Instructor: заняття додано до розкладу
-  else Дані неповні або зал недоступний
-    TrainingSession-->>Instructor: пояснити помилку валідації
-  end
+WebPage->>JavalinWebServer: PUT /api/sportsclub/{id}
+JavalinWebServer->>sportsclubController: update(id, date)
+sportsclubController->>Membership: updateVisit(id, date)
+Membership->>VisitPersistenceService: findById(id), update(id, visit)
+VisitPersistenceService->>SqliteVisitPersistenceService: UPDATE
+alt Наявний запис
+  SqliteVisitPersistenceService-->>Membership: успіх
+  Membership-->>sportsclubController: успіх
+  sportsclubController->>sportsclubWebView: update(result)
+  sportsclubWebView-->>JavalinWebServer: 200
+else Запис відсутній
+  Membership-->>sportsclubController: NOT_FOUND
+  sportsclubController->>sportsclubWebView: update(result)
+  sportsclubWebView-->>JavalinWebServer: 404
 end
 
-rect rgb(255, 248, 230)
-  Note over Administrator,Hall: Перегляд заповненості залу
-  Administrator->>Administrator: viewHallOccupancy(hall)
-  Administrator->>Hall: getOccupancy()
-  Hall-->>Administrator: currentOccupancy = поточна кількість зареєстрованих
-  alt Запланованих занять немає
-    Hall-->>Administrator: forecast = немає занять, availableSeats = maxCapacity
-  else Є заплановані заняття
-    Hall->>TrainingSession: getAvailableSeats()
-    TrainingSession-->>Hall: availableSeats для майбутнього заняття, прогноз = capacity - availableSeats
-    alt Досягнуто ліміт залу
-      Hall-->>Administrator: currentOccupancy, прогнозований зал повністю зайнятий, availableSeats = 0
-    else Є вільні місця
-      Hall-->>Administrator: currentOccupancy, прогнозована кількість зайнятих і вільних місць
-    end
-  end
-end
-
-rect rgb(255, 240, 245)
-  Note over ClubMember,Membership: Заморожування та поновлення абонемента
-  ClubMember->>ClubMember: freezeMembership(membership)
-  ClubMember->>Membership: validate()
-  ClubMember->>Membership: freeze(startDate, endDate)
-  alt Активний абонемент і коректний період
-    Membership-->>ClubMember: state = Frozen, resumeDate = endDate
-    ClubMember->>Membership: reactivate()
-    Membership-->>ClubMember: state = Active
-  else Абонемент уже заморожений
-    Membership-->>ClubMember: відхилити без зміни стану та дат
-  else Період некоректний або абонемент прострочений чи анульований
-    Membership-->>ClubMember: відхилити без зміни стану
-  else Абонемент не знайдено
-    Membership-->>ClubMember: відхилити без зміни стану
-  end
+WebPage->>JavalinWebServer: DELETE /api/sportsclub/{id}
+JavalinWebServer->>sportsclubController: delete(id)
+sportsclubController->>Membership: deleteVisit(id)
+Membership->>VisitPersistenceService: findById(id), delete(id)
+VisitPersistenceService->>SqliteVisitPersistenceService: DELETE
+alt Наявний запис
+  SqliteVisitPersistenceService-->>Membership: успіх
+  Membership-->>sportsclubController: успіх
+  sportsclubController->>sportsclubWebView: delete(result)
+  sportsclubWebView-->>JavalinWebServer: 200
+else Запис відсутній
+  Membership-->>sportsclubController: NOT_FOUND
+  sportsclubController->>sportsclubWebView: delete(result)
+  sportsclubWebView-->>JavalinWebServer: 404
 end
