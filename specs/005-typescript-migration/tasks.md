@@ -1,0 +1,237 @@
+# Tasks: TypeScript Migration
+
+**Input**: Design documents from `/specs/005-typescript-migration/`
+
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+
+**Tests**: Tests are included because the specification requires Vitest coverage for the transferred domain and HTTP behavior.
+
+**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- Include exact file paths in descriptions
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: Preserve the Java source and initialize the TypeScript project.
+
+- [ ] T001 Перемістити вихідні каталоги `src/` та `pom.xml` до `legacy-java/` без змін умісту.
+- [ ] T002 Перемістити статичні ресурси Java-вебінтерфейсу для подальшого перенесення до відповідних TypeScript-файлів у `public/`.
+- [ ] T003 Створити Node.js-проєкт із `package.json`, TypeScript, Express, better-sqlite3, Vitest, Supertest і npm-сценаріїми в корені проєкту.
+- [ ] T004 Налаштувати суворий TypeScript у `tsconfig.json` і конфігурацію компіляції для Node.js.
+- [ ] T005 Налаштувати Vitest і Supertest у `vitest.config.ts` та сценарії `test`, `test:http` і `test:integration` у `package.json`.
+- [ ] T006 Створити базову структуру каталогів `src/domain/`, `src/controller/`, `src/view/`, `src/persistence/`, `src/infrastructure/`, `src/app/`, `tests/unit/`, `tests/integration/`, `tests/http/` і `public/`.
+- [ ] T007 Налаштувати команди `typecheck`, `dev` і `start` у `package.json` для суворої перевірки та запуску локального застосунку.
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented.
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete.
+
+- [ ] T008 Створити предметну сутність `Visit` з валідними `visitId` і `visitDate` в `src/domain/Visit.ts`.
+- [ ] T009 Створити предметну сутність `Membership` з активним і неактивним станами в `src/domain/Membership.ts`.
+- [ ] T010 Створити контракт збереження відвідувань `VisitPersistenceService` у `src/persistence/VisitPersistenceService.ts`.
+- [ ] T011 Створити реалізацію SQLite-сховища `SqliteVisitPersistenceService` у `src/persistence/SqliteVisitPersistenceService.ts`.
+- [ ] T012 Реалізувати окреме визначення шляху тимчасової SQLite-бази для тестів і постійного шляху ручного запуску в `src/persistence/SqliteVisitPersistenceService.ts`.
+- [ ] T013 Створити предметну модель контролю активності `AccessControlSystem` у `src/domain/AccessControlSystem.ts`.
+- [ ] T014 Створити інтерфейс вебсервера `WebServer` у `src/infrastructure/WebServer.ts`.
+- [ ] T015 Створити реалізацію Express-сервера `ExpressWebServer` у `src/infrastructure/ExpressWebServer.ts`.
+- [ ] T016 Створити точку ручної композиції залежностей у `src/app/composition.ts`.
+- [ ] T017 Створити точку запуску сервера у `src/server.ts`.
+- [ ] T018 Створити спільні результати предметних операцій і HTTP-незалежні відмови у `src/domain/OperationResult.ts`.
+- [ ] T019 Налаштувати автоматичне створення локальної SQLite-бази та порожньої таблиці під час першого запуску в `src/persistence/SqliteVisitPersistenceService.ts`.
+
+**Checkpoint**: Foundation ready - user story implementation can now begin in parallel.
+
+---
+
+## Phase 3: User Story 1 - Перегляд і повне керування відвідуваннями (Priority: P1) 🎯 MVP
+
+**Goal**: Користувач переглядає порожній або непорожній список, додає, виправляє та видаляє відвідування через локальний Express-застосунок.
+
+**Independent Test**: Запустити чисту тимчасову базу, перевірити порожній `GET`, створити валідне відвідування, виправити дату з незмінним ідентифікатором, видалити запис і підтвердити оновлений стан.
+
+### Tests for User Story 1
+
+- [ ] T020 [P] [US1] Додати unit-тести сутності `Visit` і некоректних атрибутів у `tests/unit/Visit.test.ts`.
+- [ ] T021 [P] [US1] Додати інтеграційні тести CRUD ізольованого SQLite-сховища у `tests/integration/SqliteVisitPersistenceService.test.ts`.
+- [ ] T022 [P] [US1] Додати HTTP-тести порожнього й непорожнього `GET /api/sportsclub` у `tests/http/sportsclubGet.test.ts`.
+- [ ] T023 [P] [US1] Додати HTTP-тести успішних `POST`, `PUT` і `DELETE` у `tests/http/sportsclubCrud.test.ts`.
+
+### Implementation for User Story 1
+
+- [ ] T024 [P] [US1] Реалізувати предметні правила читання та CRUD для відвідувань у `src/domain/VisitService.ts`.
+- [ ] T025 [P] [US1] Реалізувати контролер сценаріїв перегляду й зміни відвідувань у `src/controller/sportsclubController.ts`.
+- [ ] T026 [P] [US1] Реалізувати перетворення предметних результатів у HTTP-коди й JSON-відповіді у `src/view/sportsclubWebView.ts`.
+- [ ] T027 [US1] Реєструвати маршрути `GET /api/sportsclub`, `POST /api/sportsclub`, `PUT /api/sportsclub/{id}` і `DELETE /api/sportsclub/{id}` у `src/infrastructure/ExpressWebServer.ts`.
+- [ ] T028 [US1] Зв'язати вид, контролер, предметну модель і persistence-сервіс у `src/app/composition.ts`.
+- [ ] T029 [US1] Перенести локальну вебсторінку перегляду, створення, виправлення та видалення до `public/index.html`.
+- [ ] T030 [P] [US1] Перенести сценарій надсилання HTTP-запитів і повторного читання таблиці до `public/script.js`.
+- [ ] T031 [P] [US1] Перенести оформлення локального вебінтерфейсу до `public/style.css`.
+- [ ] T032 [US1] Забезпечити перечитування даних після кожної зміни через актуальний persistencе-сервіс у `src/controller/sportsclubController.ts`.
+
+**Checkpoint**: At this point, User Story 1 should be fully functional and testable independently.
+
+---
+
+## Phase 4: User Story 2 - Збереження Java-предметних відмов (Priority: P1)
+
+**Goal**: Некоректні дані, дублікат ідентифікатора, невідомий запис і неактивний абонемент повертають узгоджені предметні й HTTP-відмови без зміни даних.
+
+**Independent Test**: Для кожного правила перевірити валідний і невідповідний запит, очікуваний HTTP-код і незмінний стан ізольованої SQLite-бази.
+
+### Tests for User Story 2
+
+- [ ] T033 [P] [US2] Додати unit-тести порожніх і некоректних `visitId`/`visitDate`, дублікату та невідомого запису у `tests/unit/Visit.test.ts`.
+- [ ] T034 [P] [US2] Додати unit-тести активного, замороженого й завершеного `Membership` у `tests/unit/Membership.test.ts`.
+- [ ] T035 [P] [US2] Додати HTTP-тести відмов `400`, `404` і `409` для трьох операцій зміни у `tests/http/sportsclubErrors.test.ts`.
+- [ ] T036 [P] [US2] Додати інтеграційні перевірки відсутності часткового оновлення БД після відмови у `tests/integration/SqliteVisitPersistenceService.test.ts`.
+
+### Implementation for User Story 2
+
+- [ ] T037 [US2] Реалізувати перевірку обов'язкових і валідних атрибутів `Visit` у `src/domain/Visit.ts`.
+- [ ] T038 [US2] Реалізувати предметну перевірку унікальності `visitId` у `src/domain/VisitService.ts`.
+- [ ] T039 [US2] Реалізувати перевірку наявності запису перед виправленням і видаленням у `src/domain/VisitService.ts`.
+- [ ] T040 [US2] Реалізувати перевірку активності `Membership` перед усіма операціями зміни у `src/domain/AccessControlSystem.ts`.
+- [ ] T041 [US2] Реалізувати предметні відмови для некоректних даних, дублікату, невідомого запису й неактивного абонемента у `src/domain/OperationResult.ts`.
+- [ ] T042 [US2] Перетворити предметні відмови на узгоджені відповіді `400`, `404` і `409` у `src/view/sportsclubWebView.ts`.
+- [ ] T043 [US2] Забезпечити atomicity перевірки та збереження змін у `src/persistence/SqliteVisitPersistenceService.ts`.
+
+**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently.
+
+---
+
+## Phase 5: User Story 3 - Канонічне перенесення Java-поведінки (Priority: P1)
+
+**Goal**: Вихідний Java-проєкт збережено без змін у `legacy-java`, а предметні сутності та маршрути TypeScript реалізовано за канонічною поведінкою задач 002–004.
+
+**Independent Test**: Порівняти вихідний вміст `legacy-java/src/` і `legacy-java/pom.xml` із копією до перенесення, а потім порівняти типи маршрутів, відповіді й стан БД із Java-сценаріями.
+
+### Tests for User Story 3
+
+- [ ] T044 [P] [US3] Додати unit-тести предметних модулів `ClubParticipant`, `ClubMember`, `Instructor`, `Administrator`, `TrainingSession` і `Hall` у `tests/unit/DomainMigration.test.ts`.
+- [ ] T045 [P] [US3] Додати unit-тести контракту розкладу `IClassSchedule` і доступу `AccessControlSystem` у `tests/unit/DomainContracts.test.ts`.
+- [ ] T046 [P] [US3] Додати перевірку повної поведінки JSON-маршрутів проти канонічного набору у `tests/http/migrationParity.test.ts`.
+- [ ] T047 [P] [US3] Додати перевірку незмінності ідентифікатора та стану БД після перезапуску у `tests/integration/migrationParity.test.ts`.
+
+### Implementation for User Story 3
+
+- [ ] T048 [P] [US3] Перенести предметну модель `ClubParticipant` і похідні ролі до `src/domain/ClubParticipant.ts`.
+- [ ] T049 [P] [US3] Перенести предметну модель `ClubMember` до `src/domain/ClubMember.ts`.
+- [ ] T050 [P] [US3] Перенести предметну модель `Instructor` і створення валідного заняття до `src/domain/Instructor.ts`.
+- [ ] T051 [P] [US3] Перенести предметну модель `Administrator` до `src/domain/Administrator.ts`.
+- [ ] T052 [P] [US3] Створити TypeScript-контракт `IClassSchedule` у `src/domain/IClassSchedule.ts`.
+- [ ] T053 [P] [US3] Перенести предметні моделі `TrainingSession` і `Hall` до `src/domain/TrainingSession.ts` і `src/domain/Hall.ts`.
+- [ ] T054 [US3] Переконатися, що `legacy-java/` не змінюється майбутніми змінами та містить вихідні `src/` і `pom.xml`.
+- [ ] T055 [US3] Перевірити ручним порівнянням HTTP-коди, JSON-відповіді та стан БД TypeScript-сценаріїв із Java-поведінкою за `specs/005-typescript-migration/quickstart.md`.
+
+**Checkpoint**: All user stories should now be independently functional.
+
+---
+
+## Phase 6: Polish & Cross-Cutting Concerns
+
+**Purpose**: Improvements that affect multiple user stories.
+
+- [ ] T056 Провести сувору перевірку типів усіх TypeScript-файлів через `npm.cmd run typecheck`.
+- [ ] T057 Запустити повний набор Vitest-тестів через `npm.cmd test`, `npm.cmd run test:http` і `npm.cmd run test:integration`.
+- [ ] T058 Запустити локальний застосунок через `npm.cmd run dev` на порту 8080 і перевірити стартову сторінку.
+- [ ] T059 Перевірити збереження даних після перезапуску сервера та ізоляцію тимчасових тестових SQLite-баз.
+- [ ] T060 Перевірити відповідність усіх англійських імен і українських пояснень вимогам конституції та оновити супровідну документацію в `README.md`.
+- [ ] T061 Перевірити, що SQL знаходиться лише в `src/persistence/`, а Express-залежність — лише в `src/infrastructure/ExpressWebServer.ts`.
+- [ ] T062 Перевірити канонічний набір предметних класів і маршрутів проти таблиці відповідності в `specs/005-typescript-migration/spec.md`.
+- [ ] T063 Виконати перевірки успіху та відмов із `specs/005-typescript-migration/quickstart.md` проти локального запуска.
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: No dependencies - can start immediately.
+- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories.
+- **User Stories (Phase 3+)**: All depend on Foundational phase completion.
+  - User stories can proceed in parallel if implementation capacity is available.
+  - Recommended delivery order: US1 → US2 → US3.
+- **Polish (Phase 6)**: Depends on completion of all desired user stories.
+
+### User Story Dependencies
+
+- **US1 (P1)**: Can start after Phase 2; depends on persistence and web foundations.
+- **US2 (P1)**: Can start after Phase 2; reuses Visit, Membership, persistence and view foundations.
+- **US3 (P1)**: Can start after Phase 2; depends on preserved Java source and the migrated domain foundations.
+
+### Within Each User Story
+
+- Tests must be written before implementation and must initially fail.
+- Domain entities before services.
+- Services before controllers and endpoints.
+- Core implementation before integration and UI polish.
+- Story complete before moving to the next priority.
+
+## Parallel Opportunities
+
+- Setup tasks T002, T004, T005 і T006 можуть виконуватися паралельно після базового визначення структури.
+- Foundational tasks T008–T015 можуть виконуватися паралельно за незалежними файлами.
+- У US1 тестові файли T020–T023 можуть створюватися паралельно.
+- У US1 статичні файли T029–T031 можуть створюватися паралельно.
+- У US2 тестові файли T033–T036 можуть створюватися паралельно.
+- У US3 предметні модулі T048–T053 можуть переноситися паралельно після затвердження канонічних правил.
+
+---
+
+## Parallel Example: User Story 1
+
+```text
+Task: "T020 [P] [US1] Додати unit-тести сутності Visit у tests/unit/Visit.test.ts"
+Task: "T021 [P] [US1] Додати integration-тести SQLite-сховища у tests/integration/SqliteVisitPersistenceService.test.ts"
+Task: "T022 [P] [US1] Додати HTTP-тести GET у tests/http/sportsclubGet.test.ts"
+Task: "T023 [P] [US1] Додати HTTP-тести POST, PUT і DELETE у tests/http/sportsclubCrud.test.ts"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP First (User Story 1 Only)
+
+1. Complete Phase 1: Setup.
+2. Complete Phase 2: Foundational.
+3. Complete Phase 3: User Story 1.
+4. STOP and VALIDATE: run US1 tests and the clean-state quickstart scenario.
+5. Deploy/demo only after the independent test passes.
+
+### Incremental Delivery
+
+1. Complete Setup + Foundational.
+2. Add US1 and validate the CRUD MVP.
+3. Add US2 and validate Java-compatible refusals.
+4. Add US3 and validate migration parity and `legacy-java` preservation.
+5. Complete Polish and cross-cutting validation.
+
+### Parallel Team Strategy
+
+1. Team completes Setup + Foundational together.
+2. After Foundational completion:
+   - Developer A: User Story 1.
+   - Developer B: User Story 2.
+   - Developer C: User Story 3.
+3. Reintegrate and execute the full cross-cutting verification phase.
+
+---
+
+## Notes
+
+- [P] tasks = different files, no dependencies.
+- [Story] label maps task to traceability for each user story.
+- Each user story should be independently completable and testable.
+- Verify tests fail before implementing.
+- Commit after each task or logical group.
+- Stop at checkpoints to validate story independently.
+- Avoid vague tasks, same-file conflicts and cross-story dependencies that break independence.
