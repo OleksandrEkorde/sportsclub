@@ -257,3 +257,8 @@ Task: "T023 [P] [US1] Додати HTTP-тести POST, PUT і DELETE у tests/
 ## Phase 8: Convergence
 
 - [X] T075 Актуалізувати шлях локальної SQLite-бази на `data/sportsclub.sqlite` у `docs/component.puml` per plan: Storage/T069/T071 (partial)
+
+## Phase 9: Convergence
+
+- [X] T076 Не потрібне: повторний `visitId` має поверта́ти HTTP 400 відповідно до `legacy-java/src/main/java/club/Membership.java` і `specs/004-mvc-web-interface/contracts/visits-api.md`; попередня позначка як розбіжність скасована (contradicts)
+- [X] T077 Додати перевірку реальної календарної валідності `visitDate`, зокрема неможливих дат типу `2026-02-31`, у `src/domain/Visit.ts` та unit-тестах порушень per FR-008/Edge Cases (partial)
