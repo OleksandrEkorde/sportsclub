@@ -19,7 +19,7 @@
 **Purpose**: Preserve the Java source and initialize the TypeScript project.
 
 - [ ] T001 Перемістити вихідні каталоги `src/` та `pom.xml` до `legacy-java/` без змін умісту.
-- [ ] T002 Перемістити статичні ресурси Java-вебінтерфейсу для подальшого перенесення до відповідних TypeScript-файлів у `public/`.
+- [ ] T002 Скопіювати статичні ресурси `src/main/resources/public/` із незмінного `legacy-java/` до `public/index.html`, `public/script.js` і `public/style.css`.
 - [ ] T003 Створити Node.js-проєкт із `package.json`, TypeScript, Express, better-sqlite3, Vitest, Supertest і npm-сценаріїми в корені проєкту.
 - [ ] T004 Налаштувати суворий TypeScript у `tsconfig.json` і конфігурацію компіляції для Node.js.
 - [ ] T005 Налаштувати Vitest і Supertest у `vitest.config.ts` та сценарії `test`, `test:http` і `test:integration` у `package.json`.
@@ -117,7 +117,7 @@
 
 - [ ] T044 [P] [US3] Додати unit-тести предметних модулів `ClubParticipant`, `ClubMember`, `Instructor`, `Administrator`, `TrainingSession` і `Hall` у `tests/unit/DomainMigration.test.ts`.
 - [ ] T045 [P] [US3] Додати unit-тести контракту розкладу `IClassSchedule` і доступу `AccessControlSystem` у `tests/unit/DomainContracts.test.ts`.
-- [ ] T046 [P] [US3] Додати перевірку повної поведінки JSON-маршрутів проти канонічного набору у `tests/http/migrationParity.test.ts`.
+- [ ] T046 [P] [US3] Додати перевірку повної поведінки JSON-маршрутів проти канонічних fixture-файлів у `tests/http/migrationParity.test.ts` і `tests/fixtures/java-parity/`.
 - [ ] T047 [P] [US3] Додати перевірку незмінності ідентифікатора та стану БД після перезапуску у `tests/integration/migrationParity.test.ts`.
 
 ### Implementation for User Story 3
@@ -129,7 +129,7 @@
 - [ ] T052 [P] [US3] Створити TypeScript-контракт `IClassSchedule` у `src/domain/IClassSchedule.ts`.
 - [ ] T053 [P] [US3] Перенести предметні моделі `TrainingSession` і `Hall` до `src/domain/TrainingSession.ts` і `src/domain/Hall.ts`.
 - [ ] T054 [US3] Переконатися, що `legacy-java/` не змінюється майбутніми змінами та містить вихідні `src/` і `pom.xml`.
-- [ ] T055 [US3] Перевірити ручним порівнянням HTTP-коди, JSON-відповіді та стан БД TypeScript-сценаріїв із Java-поведінкою за `specs/005-typescript-migration/quickstart.md`.
+- [ ] T055 [US3] Перевірити ручним порівнянням HTTP-коди, JSON-відповіді та стан БД TypeScript-сценаріїв із канонічними fixture-файлами в `tests/fixtures/java-parity/` і сценаріями в `specs/005-typescript-migration/quickstart.md`.
 
 **Checkpoint**: All user stories should now be independently functional.
 
@@ -146,7 +146,15 @@
 - [ ] T060 Перевірити відповідність усіх англійських імен і українських пояснень вимогам конституції та оновити супровідну документацію в `README.md`.
 - [ ] T061 Перевірити, що SQL знаходиться лише в `src/persistence/`, а Express-залежність — лише в `src/infrastructure/ExpressWebServer.ts`.
 - [ ] T062 Перевірити канонічний набір предметних класів і маршрутів проти таблиці відповідності в `specs/005-typescript-migration/spec.md`.
-- [ ] T063 Виконати перевірки успіху та відмов із `specs/005-typescript-migration/quickstart.md` проти локального запуска.
+- [ ] T063 Виконати перевірки успіху та відмов із `specs/005-typescript-migration/quickstart.md` проти локального запуска і виміряти час перегляду або створення у мілісекундах; автоматично відхиляти сценарій при значенні 120 000 мс або більше.
+- [ ] T064 Створити канонічні JSON-fixtures у `tests/fixtures/java-parity/`, де кожен сценарій містить назву, метод, маршрут, початковий стан БД, тіло запиту, очікуваний HTTP-код, очікуване JSON-тіло та кінцевий стан БД.
+- [ ] T065 Створити Vitest-завантажувач цих JSON-fixtures у `tests/integration/javaParityFixtures.test.ts`, який порівнює код HTTP, JSON-тело і стан SQLite з очікуваними даними.
+- [ ] T066 Актуалізувати діаграму класів за новим TypeScript-кодом у `docs/class.mmd`.
+- [ ] T067 Актуалізувати діаграму послідовностей за новими MVC-маршрутами й операціями SQLite у `docs/sequence.mmd`.
+- [ ] T068 Створити Mermaid-діаграму станів сутностей і життєвих циклів відвідувань у `docs/state.mmd`.
+- [ ] T069 Актуалізувати компонентну діаграму TypeScript-застосунку й Express/MVC/persistence-меж у `docs/component.puml`.
+- [ ] T070 Створити CRC-таблицю «клас — обов'язки — співвиконавці» для нових TypeScript-класів і модулів у `docs/crc.md`.
+- [ ] T071 Звірити `docs/class.mmd`, `docs/sequence.mmd`, `docs/state.mmd`, `docs/component.puml` і `docs/crc.md` із фактичними класами, маршрутами, станами та залежностями нового коду.
 
 ---
 

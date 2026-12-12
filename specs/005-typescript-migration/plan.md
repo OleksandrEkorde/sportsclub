@@ -68,6 +68,18 @@ specs/005-typescript-migration/
 ├── quickstart.md
 └── contracts/
     └── sportsclub.openapi.yaml
+
+docs/
+├── class.mmd
+├── sequence.mmd
+├── state.mmd
+├── component.puml
+└── crc.md
+
+tests/
+└── fixtures/
+    └── java-parity/
+        └── *.json
 ```
 
 ### Source Code (repository root)
@@ -84,15 +96,18 @@ public/
 
 src/
 ├── domain/
-│   ├── club-participant/
-│   ├── club-member/
-│   ├── instructor/
-│   ├── administrator/
-│   ├── membership/
-│   ├── visit/
-│   ├── access-control/
-│   ├── training-session/
-│   └── hall/
+│   ├── ClubParticipant.ts
+│   ├── ClubMember.ts
+│   ├── Instructor.ts
+│   ├── Administrator.ts
+│   ├── Membership.ts
+│   ├── Visit.ts
+│   ├── VisitService.ts
+│   ├── OperationResult.ts
+│   ├── AccessControlSystem.ts
+│   ├── TrainingSession.ts
+│   ├── IClassSchedule.ts
+│   └── Hall.ts
 ├── controller/
 │   └── sportsclubController.ts
 ├── view/
