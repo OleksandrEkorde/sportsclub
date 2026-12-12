@@ -178,5 +178,5 @@ T034 Р”РѕРґР°С‚Рё СЂСЏРґРєРѕРІС– РєРЅРѕРїР
  
 ## Phase 7: Convergence 
  
-- [ ] T049 CRITICAL: model date validation and view delegation per FR-005 FR-006 FR-008 Constitution II-V (contradicts) 
-- [ ] T050 remove unchecked Membership.saveVisit change path per FR-005 (contradicts)
+- [x] T049 CRITICAL: model date validation and view delegation per FR-005 FR-006 FR-008 Constitution II-V (contradicts) 
+- [x] T050 remove unchecked Membership.saveVisit change path per FR-005 (contradicts)

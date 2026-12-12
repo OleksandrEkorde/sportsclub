@@ -24,10 +24,6 @@ public class sportsclubWebView {
         return toMutationResponse(result, 200);
     }
 
-    public WebResponse validationFailure(String message) {
-        return new WebResponse(400, Map.of("message", message));
-    }
-
     private WebResponse toMutationResponse(Membership.OperationResult result, int successStatus) {
         if (result.success()) {
             return new WebResponse(successStatus, Map.of("message", result.message()));

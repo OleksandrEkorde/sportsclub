@@ -3,6 +3,7 @@ package club;
 import club.persistence.VisitPersistenceService;
 import jakarta.inject.Inject;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -73,17 +74,27 @@ public class Membership {
         this.accessControlSystem = accessControlSystem;
     }
 
-    public void saveVisit(Visit visit) {
-        if (visitPersistenceService == null) {
-            return;
-        }
-        visitPersistenceService.save(visit);
-        synchronizeVisits();
-    }
-
     public OperationResult readVisits() {
         synchronizeVisits();
         return OperationResult.success("Дані прочитано.", List.copyOf(visits));
+    }
+
+    public OperationResult addVisit(String visitId, String visitDate) {
+        if (visitId == null || visitId.isBlank() || visitDate == null || visitDate.isBlank()) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitId і visitDate є обов'язковими.");
+        }
+
+        LocalDate date;
+        try {
+            date = LocalDate.parse(visitDate);
+        } catch (DateTimeParseException exception) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitDate має бути датою у форматі YYYY-MM-DD.");
+        }
+        return addVisit(new Visit(visitId, date, null, null));
     }
 
     public OperationResult addVisit(Visit visit) {
@@ -145,6 +156,24 @@ public class Membership {
         }
         synchronizeVisits();
         return OperationResult.success("Відвідування успішно виправлено.", List.copyOf(visits));
+    }
+
+    public OperationResult updateVisit(String visitId, String visitDate) {
+        if (visitId == null || visitId.isBlank() || visitDate == null || visitDate.isBlank()) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitId і visitDate є обов'язковими.");
+        }
+
+        LocalDate date;
+        try {
+            date = LocalDate.parse(visitDate);
+        } catch (DateTimeParseException exception) {
+            return OperationResult.failure(
+                    OperationFailure.INVALID_DATA,
+                    "Дані не пройшли перевірку: visitDate має бути датою у форматі YYYY-MM-DD.");
+        }
+        return updateVisit(visitId, date);
     }
 
     public OperationResult deleteVisit(String visitId) {
